@@ -28,8 +28,12 @@ buildscript {
     configurations {
         all {
             resolutionStrategy {
-                // The dogfooded ToolBase plugins were built against earlier
-                // versions of the artifacts below than this build declares.
+                // The ToolBase plugins this build applies were built against older
+                // versions of these artifacts than the ones this build declares.
+                // Forcing the declared versions keeps `failOnVersionConflict()`
+                // from failing the classpath. The forces of the Kotlin BOM and
+                // Base annotations can go once `ToolBase.dogfoodingVersion` is
+                // built with the same Kotlin and Base as this build.
                 force(
                     io.spine.dependency.lib.Kotlin.bom,
                     io.spine.dependency.local.Base.annotations,

@@ -24,25 +24,23 @@ import org.gradle.api.artifacts.repositories.ArtifactRepository
  * Adds the standard Maven repositories to the receiver [RepositoryHandler].
  *
  * This is analogous to the eponymous method in the build scripts with
- * the exception that this method is available at runtime: to the Gradle plugins
- * of Spine SDK, which add these repositories to the projects of their users
- * (see `RootPlugin`), and to the test projects of the modules.
+ * the exception that this method is available at runtime, not only when
+ * a build script is evaluated.
  *
- * Note that not all the Maven repositories may be added to
- * the test projects, but only those that are required for tests.
- * We are not trying to keep these repositories in perfect synchrony with
- * the ones defined in build scripts.
+ * The set is smaller than the one the build scripts declare: it holds only
+ * the repositories that serve Spine SDK and its dependencies. It is not kept
+ * in exact sync with the build scripts.
  *
  * The repositories are added in this order:
  *
  *  1. Maven Local, which serves the artifacts built on this machine.
- *  2. The Spine Artifact Registry, releases and snapshots, which is asked for
- *     the `io.spine` modules only.
+ *  2. The releases and snapshots repositories of the Spine Artifact Registry,
+ *     which are asked for the `io.spine` modules only.
  *  3. Maven Central, which is never asked for the `io.spine` modules.
  *
- * Spine modules are not published to Maven Central, so asking it for them only adds
- * requests. Those requests are not harmless: Maven Central blocks the network addresses
- * that send it the most requests, and Gradle fails a resolution on an error from any
+ * Spine modules are not published to Maven Central, so asking it for them is
+ * wasted, and it is risky: Maven Central rate-limits the network addresses that
+ * send it the most requests, and Gradle fails a resolution on an error from any
  * repository it asks, even if a later repository has the module.
  */
 public fun RepositoryHandler.applyStandard() {

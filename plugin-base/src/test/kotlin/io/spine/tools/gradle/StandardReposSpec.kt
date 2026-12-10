@@ -57,9 +57,17 @@ internal class StandardReposSpec {
     }
 
     @Test
-    fun `resolve Spine modules from the Spine Artifact Registry`() {
+    fun `resolve Spine modules from the releases of the Spine Artifact Registry`() {
         servedByLocalDirectories()
         publish(SPINE_MODULE, to = RELEASES)
+
+        resolves(SPINE_MODULE) shouldBe true
+    }
+
+    @Test
+    fun `resolve Spine modules from the snapshots of the Spine Artifact Registry`() {
+        servedByLocalDirectories()
+        publish(SPINE_MODULE, to = SNAPSHOTS)
 
         resolves(SPINE_MODULE) shouldBe true
     }
@@ -91,10 +99,8 @@ internal class StandardReposSpec {
 
     /**
      * Points each of the standard repositories at a directory of its own,
-     * keeping its content filter.
-     *
-     * So the tests resolve modules without the network, and observe which repository
-     * a module is looked up in.
+     * keeping its content filter, so that the tests resolve modules without
+     * the network and can observe which repository a module is looked up in.
      */
     private fun servedByLocalDirectories() {
         project.repositories.withType(MavenArtifactRepository::class.java).forEach {
@@ -143,8 +149,10 @@ internal class StandardReposSpec {
         const val SPINE_MODULE = "io.spine.tools:probe:1.0.0"
         const val OTHER_MODULE = "org.example:probe:1.0.0"
 
+        const val REGISTRY = "https://europe-maven.pkg.dev/spine-event-engine"
+
         /**
-         * Tells which of the standard repositories this one is.
+         * Returns the kind of the standard repository this is.
          */
         fun MavenArtifactRepository.kind(): String = when {
             name == DEFAULT_MAVEN_LOCAL_REPO_NAME -> LOCAL
@@ -153,7 +161,5 @@ internal class StandardReposSpec {
             url == URI("$REGISTRY/snapshots") -> SNAPSHOTS
             else -> error("Unexpected repository `$name` at `$url`.")
         }
-
-        const val REGISTRY = "https://europe-maven.pkg.dev/spine-event-engine"
     }
 }
