@@ -1,27 +1,15 @@
 /*
- * Copyright 2022, TeamDev. All rights reserved.
+ * Copyright 2026 CodeMatters, Lda.
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
+ * except in compliance with the License. You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
  *
- * Redistribution and use in source and/or binary forms, with or without
- * modification, must retain the above copyright notice and the following
- * disclaimer.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ * either express or implied. See the License for the specific language governing permissions
+ * and limitations under the License.
  */
 
 @file:JvmName("StandardRepos")
@@ -30,26 +18,70 @@ package io.spine.tools.gradle
 
 import java.net.URI
 import org.gradle.api.artifacts.dsl.RepositoryHandler
+import org.gradle.api.artifacts.repositories.ArtifactRepository
 
 /**
  * Adds the standard Maven repositories to the receiver [RepositoryHandler].
  *
  * This is analogous to the eponymous method in the build scripts with
- * the exception that this method is available at the module's test runtime.
+ * the exception that this method is available at runtime, not only when
+ * a build script is evaluated.
  *
- * Note that not all the Maven repositories may be added to
- * the test projects, but only those that are required for tests.
- * We are not trying to keep these repositories in perfect synchrony with
- * the ones defined in build scripts.
+ * The set is smaller than the one the build scripts declare: it holds only
+ * the repositories that serve Spine SDK and its dependencies. It is not kept
+ * in exact sync with the build scripts.
+ *
+ * The repositories are added in this order:
+ *
+ *  1. Maven Local, which serves the artifacts built on this machine.
+ *  2. The releases and snapshots repositories of the Spine Artifact Registry,
+ *     which are asked for the `io.spine` modules only.
+ *  3. Maven Central, which is never asked for the `io.spine` modules.
+ *
+ * Spine modules are not published to Maven Central, so asking it for them is
+ * wasted, and it is risky: Maven Central rate-limits the network addresses that
+ * send it the most requests, and Gradle fails a resolution on an error from any
+ * repository it asks, even if a later repository has the module.
  */
 public fun RepositoryHandler.applyStandard() {
     mavenLocal()
-    mavenCentral()
-    val registryBaseUrl = "https://europe-maven.pkg.dev/spine-event-engine"
     maven {
-        it.url = URI("$registryBaseUrl/releases")
+        it.url = URI("$REGISTRY_BASE_URL/releases")
+        it.includeSpineOnly()
     }
     maven {
-        it.url = URI("$registryBaseUrl/snapshots")
+        it.url = URI("$REGISTRY_BASE_URL/snapshots")
+        it.includeSpineOnly()
+    }
+    mavenCentral {
+        it.excludeSpine()
+    }
+}
+
+/**
+ * The base URL of the Spine Artifact Registry.
+ */
+private const val REGISTRY_BASE_URL = "https://europe-maven.pkg.dev/spine-event-engine"
+
+/**
+ * The regular expression matching the groups of the Spine modules.
+ */
+private const val SPINE_GROUPS = "io\\.spine.*"
+
+/**
+ * Narrows down the search in this repository to the groups of the Spine modules.
+ */
+private fun ArtifactRepository.includeSpineOnly() {
+    content {
+        it.includeGroupByRegex(SPINE_GROUPS)
+    }
+}
+
+/**
+ * Excludes the groups of the Spine modules from the search in this repository.
+ */
+private fun ArtifactRepository.excludeSpine() {
+    content {
+        it.excludeGroupByRegex(SPINE_GROUPS)
     }
 }
