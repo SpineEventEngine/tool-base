@@ -32,6 +32,13 @@ import org.junit.jupiter.api.io.TempDir
 @DisplayName("`StandardRepos` should")
 internal class StandardReposSpec {
 
+    /**
+     * The directory holding the local repositories of a test.
+     *
+     * The project is not created here: `ProjectBuilder` keeps files of its Gradle user
+     * home, which it places in the project directory, open until the JVM exits. Windows
+     * does not delete open files, so JUnit could not delete this directory.
+     */
     @TempDir
     private lateinit var tempDir: File
 
@@ -39,9 +46,7 @@ internal class StandardReposSpec {
 
     @BeforeEach
     fun applyStandardRepositories() {
-        project = ProjectBuilder.builder()
-            .withProjectDir(tempDir.resolve("project"))
-            .build()
+        project = ProjectBuilder.builder().build()
         project.repositories.applyStandard()
     }
 
