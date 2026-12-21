@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>io.spine.tools.psi.java</title>
+    <link href="../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../../images/logo-icon.svg">
+<link href="../../styles/custom-styles.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../index.html" tabindex="1">
+                    psi-java
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+2.0.0-M1        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":psi-java/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":psi-java/main"
+                                       data-filter=":psi-java/main"/>
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    psi-java
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageIds="psi-java::io.spine.tools.psi.java////PointingToDeclaration//-541351351">
+  <div class="breadcrumbs"><a href="../../index.html">psi-java</a><span class="delimiter">/</span><span class="current">io.spine.tools.psi.java</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-991127357%2FClasslikes%2F-541351351" anchor-label="CodeBlockAdapter" id="-991127357%2FClasslikes%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-code-block-adapter/index.html"><span>Code</span><wbr></wbr><span>Block</span><wbr></wbr><span><span>Adapter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-991127357%2FClasslikes%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-code-block-adapter/index.html">CodeBlockAdapter</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">codeBlock<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiCodeBlock///PointingToDeclaration/">PsiCodeBlock</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adapts <span data-unresolved-link="com.intellij.psi/PsiCodeBlock///PointingToDeclaration/">PsiCodeBlock</span> to be used without the surrounding curly braces.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1019469155%2FClasslikes%2F-541351351" anchor-label="Environment" id="-1019469155%2FClasslikes%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-environment/index.html"><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1019469155%2FClasslikes%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="-environment/index.html">Environment</a> : <span data-unresolved-link="io.spine.io/Closeable///PointingToDeclaration/">Closeable</span></div><div class="brief "><p class="paragraph">An environment for working with IntelliJ PSI.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-816068921%2FClasslikes%2F-541351351" anchor-label="FileSystem" id="-816068921%2FClasslikes%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-file-system/index.html"><span>File</span><wbr></wbr><span><span>System</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-816068921%2FClasslikes%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="-file-system/index.html">FileSystem</a> : <span data-unresolved-link="io.spine.tools.psi/AbstractFileSystem///PointingToDeclaration/">AbstractFileSystem</span><span class="token operator">&lt;</span><span data-unresolved-link="com.intellij.psi/PsiJavaFile///PointingToDeclaration/">PsiJavaFile</span><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">File operations for working with <span data-unresolved-link="com.intellij.psi/PsiJavaFile///PointingToDeclaration/">PsiJavaFile</span> instances.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1518362739%2FClasslikes%2F-541351351" anchor-label="Parser" id="1518362739%2FClasslikes%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-parser/index.html"><span><span>Parser</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1518362739%2FClasslikes%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-parser/index.html">Parser</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>project<span class="token operator">: </span><span data-unresolved-link="com.intellij.openapi.project/Project///PointingToDeclaration/">Project</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Utilities for converting Java source code into <span data-unresolved-link="com.intellij.psi/PsiJavaFile///PointingToDeclaration/">PsiJavaFile</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-500786570%2FClasslikes%2F-541351351" anchor-label="PsiJavaAppEnvironment" id="-500786570%2FClasslikes%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-psi-java-app-environment/index.html"><span>Psi</span><wbr></wbr><span>Java</span><wbr></wbr><span>App</span><wbr></wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-500786570%2FClasslikes%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-psi-java-app-environment/index.html">PsiJavaAppEnvironment</a> : <span data-unresolved-link="com.intellij.core/JavaCoreApplicationEnvironment///PointingToDeclaration/">JavaCoreApplicationEnvironment</span></div><div class="brief "><p class="paragraph">An application environment for working with IntelliJ PSI.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_PROPERTY">
+        <h2 class="tableheader">Inherited properties</h2>
+        <div class="table"><a data-name="-1317567932%2FProperties%2F-541351351" anchor-label="explicitSuperclass" id="-1317567932%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="explicit-superclass.html"><span>explicit</span><wbr></wbr><span><span>Superclass</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1317567932%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="explicit-superclass.html">explicitSuperclass</a><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Obtains a reference to a superclass, if any, this class extends.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1802224965%2FProperties%2F-541351351" anchor-label="isFinal" id="1802224965%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-final.html"><span>is</span><wbr></wbr><span><span>Final</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1802224965%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="is-final.html">isFinal</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if the modifier <span data-unresolved-link="com.intellij.psi/PsiModifier/FINAL/#/PointingToDeclaration/"><code class="lang-kotlin">final</code></span> is applied.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-517685486%2FProperties%2F-541351351" anchor-label="isPrivate" id="-517685486%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-private.html"><span>is</span><wbr></wbr><span><span>Private</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-517685486%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="is-private.html">isPrivate</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if the modifier <span data-unresolved-link="com.intellij.psi/PsiModifier/PRIVATE/#/PointingToDeclaration/"><code class="lang-kotlin">private</code></span> is applied.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1609555436%2FProperties%2F-541351351" anchor-label="isPublic" id="1609555436%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-public.html"><span>is</span><wbr></wbr><span><span>Public</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1609555436%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="is-public.html">isPublic</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if the modifier <span data-unresolved-link="com.intellij.psi/PsiModifier/PUBLIC/#/PointingToDeclaration/"><code class="lang-kotlin">public</code></span> is applied.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1564774193%2FProperties%2F-541351351" anchor-label="isStatic" id="1564774193%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-static.html"><span>is</span><wbr></wbr><span><span>Static</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1564774193%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="is-static.html">isStatic</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if the modifier <span data-unresolved-link="com.intellij.psi/PsiModifier/STATIC/#/PointingToDeclaration/"><code class="lang-kotlin">static</code></span> is applied.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1159738782%2FProperties%2F-541351351" anchor-label="javaCodeStyleManager" id="1159738782%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="java-code-style-manager.html"><span>java</span><wbr></wbr><span>Code</span><wbr></wbr><span>Style</span><wbr></wbr><span><span>Manager</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1159738782%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.openapi.project/Project///PointingToDeclaration/">Project</span><span class="token punctuation">.</span><a href="java-code-style-manager.html">javaCodeStyleManager</a><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi.codeStyle/JavaCodeStyleManager///PointingToDeclaration/">JavaCodeStyleManager</span></div><div class="brief "><p class="paragraph">Obtains <span data-unresolved-link="com.intellij.psi.codeStyle/JavaCodeStyleManager///PointingToDeclaration/">JavaCodeStyleManager</span> for this project.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1063466876%2FProperties%2F-541351351" anchor-label="javaCodeStyleSettings" id="-1063466876%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="java-code-style-settings.html"><span>java</span><wbr></wbr><span>Code</span><wbr></wbr><span>Style</span><wbr></wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1063466876%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.openapi.project/Project///PointingToDeclaration/">Project</span><span class="token punctuation">.</span><a href="java-code-style-settings.html">javaCodeStyleSettings</a><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi.codeStyle/JavaCodeStyleSettings///PointingToDeclaration/">JavaCodeStyleSettings</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1133387632%2FProperties%2F-541351351" anchor-label="lineNumber" id="1133387632%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="line-number.html"><span>line</span><wbr></wbr><span><span>Number</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1133387632%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="line-number.html">lineNumber</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Obtains the line number of the class declaration in the containing file.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="359244975%2FProperties%2F-541351351" anchor-label="modifiers" id="359244975%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="modifiers.html"><span><span>modifiers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="359244975%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="modifiers.html">modifiers</a><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiModifierList///PointingToDeclaration/">PsiModifierList</span></div><div class="brief "><p class="paragraph">Obtains the list of modifiers for this class.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="915691748%2FProperties%2F-541351351" anchor-label="packageName" id="915691748%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="package-name.html"><span>package</span><wbr></wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="915691748%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="package-name.html">packageName</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Obtains the package to which this class belongs.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1110933226%2FProperties%2F-541351351" anchor-label="topLevelClass" id="-1110933226%2FProperties%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="top-level-class.html"><span>top</span><wbr></wbr><span>Level</span><wbr></wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1110933226%2FProperties%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">val </span><span data-unresolved-link="com.intellij.psi/PsiJavaFile///PointingToDeclaration/">PsiJavaFile</span><span class="token punctuation">.</span><a href="top-level-class.html">topLevelClass</a><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span></div><div class="brief "><p class="paragraph">Obtains the top class declared in this Java file.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-558078612%2FFunctions%2F-541351351" anchor-label="execute" id="-558078612%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="execute.html"><span><span>execute</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-558078612%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">&quot;execute&quot;</span></span></span><wbr></wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><a href="execute.html"><span class="token function">execute</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">errorHandler<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>{ throw it }<span class="token punctuation">, </span></span><span class="parameter ">runnable<span class="token operator">: </span><a href="https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/Runnable.html">Runnable</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Executes the given <a href="execute.html">runnable</a> as a PSI modification <span data-unresolved-link="com.intellij.openapi.command/CommandProcessor/executeCommand/#com.intellij.openapi.project.Project?#java.lang.Runnable#kotlin.String?#kotlin.Any?/PointingToDeclaration/">command</span>, ensuring any errors thrown by the <a href="execute.html">runnable</a> are handled using the provided <a href="execute.html">errorHandler</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_FUNCTION">
+        <h2 class="tableheader">Inherited functions</h2>
+        <div class="table"><a data-name="-2109464885%2FFunctions%2F-541351351" anchor-label="add" id="-2109464885%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add.html"><span><span>add</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2109464885%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token punctuation">.</span><a href="add.html"><span class="token function">add</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><a href="-code-block-adapter/index.html">CodeBlockAdapter</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the given code <a href="add.html">block</a> to this <span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1660578976%2FFunctions%2F-541351351" anchor-label="addAfter" id="-1660578976%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-after.html"><span>add</span><wbr></wbr><span><span>After</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1660578976%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token punctuation">.</span><a href="add-after.html"><span class="token function">addAfter</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><a href="-code-block-adapter/index.html">CodeBlockAdapter</a><span class="token punctuation">, </span></span><span class="parameter ">anchor<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the given code <a href="add-after.html">block</a> to this <span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span> after the <a href="add-after.html">anchor</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-718971643%2FFunctions%2F-541351351" anchor-label="addBefore" id="-718971643%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-before.html"><span>add</span><wbr></wbr><span><span>Before</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-718971643%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token punctuation">.</span><a href="add-before.html"><span class="token function">addBefore</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><a href="-code-block-adapter/index.html">CodeBlockAdapter</a><span class="token punctuation">, </span></span><span class="parameter ">anchor<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the given code <a href="add-before.html">block</a> to this <span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span> before the <a href="add-before.html">anchor</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1994240600%2FFunctions%2F-541351351" anchor-label="addFirst" id="1994240600%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-first.html"><span>add</span><wbr></wbr><span><span>First</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1994240600%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="add-first.html"><span class="token function">addFirst</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">element<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span></div><div class="brief "><p class="paragraph">Adds given <a href="add-first.html">element</a> before the <span data-unresolved-link="com.intellij.psi/PsiElement/getFirstChild/#/PointingToDeclaration/">firstChild</span> of this class.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2071155319%2FFunctions%2F-541351351" anchor-label="addJavadoc" id="2071155319%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-javadoc.html"><span>add</span><wbr></wbr><span><span>Javadoc</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2071155319%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span><span class="token punctuation">.</span><a href="add-javadoc.html"><span class="token function">addJavadoc</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Creates Javadoc comment and adds it as the first element of this method.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-606814160%2FFunctions%2F-541351351" anchor-label="addLast" id="-606814160%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-last.html"><span>add</span><wbr></wbr><span><span>Last</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-606814160%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="add-last.html"><span class="token function">addLast</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">element<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span></div><div class="brief "><p class="paragraph">Adds given <a href="add-last.html">element</a> before the closing brace of this class.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1624975971%2FFunctions%2F-541351351" anchor-label="addSuperclass" id="-1624975971%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-superclass.html"><span>add</span><wbr></wbr><span><span>Superclass</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1624975971%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="add-superclass.html"><span class="token function"><strike>addSuperclass</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">superClass<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Makes this class extend the class specified by the given <a href="add-superclass.html">superClass</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1413932380%2FFunctions%2F-541351351" anchor-label="annotate" id="1413932380%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="annotate.html"><span><span>annotate</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1413932380%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span><span class="token punctuation">.</span><a href="annotate.html"><span class="token function">annotate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cls<span class="token operator">: </span><a href="https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/Class.html">Class</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-annotation/index.html">Annotation</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Annotates this method with the given annotation if it's not yet added.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span><span class="token punctuation">.</span><a href="annotate.html"><span class="token function">annotate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">annotationCode<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Annotates this method using the given annotation code.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1653249418%2FFunctions%2F-541351351" anchor-label="annotateOverride" id="1653249418%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="annotate-override.html"><span>annotate</span><wbr></wbr><span><span>Override</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1653249418%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span><span class="token punctuation">.</span><a href="annotate-override.html"><span class="token function">annotateOverride</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Annotates this method with <code class="lang-kotlin">@Override</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1772217352%2FFunctions%2F-541351351" anchor-label="canonicalCode" id="-1772217352%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="canonical-code.html"><span>canonical</span><wbr></wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1772217352%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="io.spine.annotation/VisibleForTesting///PointingToDeclaration/"><span class="token annotation builtin">VisibleForTesting</span></span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token punctuation">.</span><a href="canonical-code.html"><span class="token function">canonicalCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Obtains the whitespace-normalized code of this <span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1485907096%2FFunctions%2F-541351351" anchor-label="createClassReference" id="-1485907096%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-class-reference.html"><span>create</span><wbr></wbr><span>Class</span><wbr></wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1485907096%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">&quot;createClassReference&quot;</span></span></span><wbr></wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-class-reference.html"><span class="token function">createClassReference</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">className<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">genericParams<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token operator"> = </span>emptyList()<span class="token punctuation">, </span></span><span class="parameter ">context<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">&quot;createClassReference&quot;</span></span></span><wbr></wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-class-reference.html"><span class="token function">createClassReference</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">className<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">vararg </span>genericParams<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">context<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span></div><div class="brief "><p class="paragraph">Creates a reference to the class with the given name.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-588472967%2FFunctions%2F-541351351" anchor-label="createClassType" id="-588472967%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-class-type.html"><span>create</span><wbr></wbr><span>Class</span><wbr></wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-588472967%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="create-class-type.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-class-type.html"><span class="token function">createClassType</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiClassType///PointingToDeclaration/">PsiClassType</span></div><div class="brief "><p class="paragraph">Creates a class type which represents the Java class specified by the generic parameter <a href="create-class-type.html">T</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-751095311%2FFunctions%2F-541351351" anchor-label="createCodeBlockAdapterFromText" id="-751095311%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-code-block-adapter-from-text.html"><span>create</span><wbr></wbr><span>Code</span><wbr></wbr><span>Block</span><wbr></wbr><span>Adapter</span><wbr></wbr><span>From</span><wbr></wbr><span><span>Text</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-751095311%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-code-block-adapter-from-text.html"><span class="token function">createCodeBlockAdapterFromText</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">context<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-code-block-adapter/index.html">CodeBlockAdapter</a></div><div class="brief "><p class="paragraph">Creates a new <a href="-code-block-adapter/index.html">CodeBlockAdapter</a> from the given <a href="create-code-block-adapter-from-text.html">text</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1431832136%2FFunctions%2F-541351351" anchor-label="createInterfaceReference" id="1431832136%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-interface-reference.html"><span>create</span><wbr></wbr><span>Interface</span><wbr></wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1431832136%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-interface-reference.html"><span class="token function">createInterfaceReference</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">interfaceName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">genericParams<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token operator"> = </span>emptyList()<span class="token punctuation">, </span></span><span class="parameter ">context<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">&quot;createInterfaceReference&quot;</span></span></span><wbr></wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-interface-reference.html"><span class="token function">createInterfaceReference</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">interfaceName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">vararg </span>genericParams<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">context<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span></div><div class="brief "><p class="paragraph">Creates a reference to the interface with the given name.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1852440529%2FFunctions%2F-541351351" anchor-label="createJavadoc" id="-1852440529%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-javadoc.html"><span>create</span><wbr></wbr><span><span>Javadoc</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1852440529%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-javadoc.html"><span class="token function">createJavadoc</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">line<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi.javadoc/PsiDocComment///PointingToDeclaration/">PsiDocComment</span></div><div class="brief "><p class="paragraph">Creates a single-line Javadoc comment using the given text.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1586560611%2FFunctions%2F-541351351" anchor-label="createJavaFile" id="-1586560611%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-java-file.html"><span>create</span><wbr></wbr><span>Java</span><wbr></wbr><span><span>File</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1586560611%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiFileFactory///PointingToDeclaration/">PsiFileFactory</span><span class="token punctuation">.</span><a href="create-java-file.html"><span class="token function">createJavaFile</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">packageName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">className<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">publicClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">finalClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">modificationStamp<span class="token operator">: </span><a href="https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/time/Instant.html">Instant</a><span class="token operator"> = </span>Instant.now()</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaFile///PointingToDeclaration/">PsiJavaFile</span></div><div class="brief "><p class="paragraph">Creates a Java file with the top-level class with the given name.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-59890756%2FFunctions%2F-541351351" anchor-label="createPrivateConstructor" id="-59890756%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-private-constructor.html"><span>create</span><wbr></wbr><span>Private</span><wbr></wbr><span><span>Constructor</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-59890756%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-private-constructor.html"><span class="token function">createPrivateConstructor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cls<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">, </span></span><span class="parameter ">javadocLine<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span></div><div class="brief "><p class="paragraph">Creates a private no-op constructor for the given class.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2089676192%2FFunctions%2F-541351351" anchor-label="createStubMethod" id="-2089676192%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-stub-method.html"><span>create</span><wbr></wbr><span>Stub</span><wbr></wbr><span><span>Method</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2089676192%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="org.jetbrains.annotations/TestOnly///PointingToDeclaration/"><span class="token annotation builtin">TestOnly</span></span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElementFactory///PointingToDeclaration/">PsiElementFactory</span><span class="token punctuation">.</span><a href="create-stub-method.html"><span class="token function">createStubMethod</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span></div><div class="brief "><p class="paragraph">Creates a no-op method which returns <code class="lang-kotlin">void</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1792985143%2FFunctions%2F-541351351" anchor-label="findFirstByText" id="1792985143%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="find-first-by-text.html"><span>find</span><wbr></wbr><span>First</span><wbr></wbr><span>By</span><wbr></wbr><span><span>Text</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1792985143%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token punctuation">.</span><a href="find-first-by-text.html"><span class="token function">findFirstByText</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">startsWith<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">contains<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>startsWith</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Looks for the first child of this <span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span>, the text representation of which satisfies both <a href="find-first-by-text.html">startsWith</a> and <a href="find-first-by-text.html">contains</a> criteria.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-567729654%2FFunctions%2F-541351351" anchor-label="findMethodBySignature" id="-567729654%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="find-method-by-signature.html"><span>find</span><wbr></wbr><span>Method</span><wbr></wbr><span>By</span><wbr></wbr><span><span>Signature</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-567729654%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="find-method-by-signature.html"><span class="token function">findMethodBySignature</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Looks for a method in this <span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span> matching the given signature specified as <a href="find-method-by-signature.html">text</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1052034687%2FFunctions%2F-541351351" anchor-label="findNested" id="-1052034687%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="find-nested.html"><span>find</span><wbr></wbr><span><span>Nested</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1052034687%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="find-nested.html"><span class="token function">findNested</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">simpleName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Looks for a nested class declared in this <span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1552321140%2FFunctions%2F-541351351" anchor-label="getFirstByText" id="1552321140%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-first-by-text.html"><span>get</span><wbr></wbr><span>First</span><wbr></wbr><span>By</span><wbr></wbr><span><span>Text</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1552321140%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token punctuation">.</span><a href="get-first-by-text.html"><span class="token function">getFirstByText</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">startsWith<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">contains<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>startsWith</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span></div><div class="brief "><p class="paragraph">Returns the first child of this <span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span>, the text representation of which satisfies both <a href="get-first-by-text.html">startsWith</a> and <a href="get-first-by-text.html">contains</a> criteria.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="159390106%2FFunctions%2F-541351351" anchor-label="hasModifier" id="159390106%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-modifier.html"><span>has</span><wbr></wbr><span><span>Modifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="159390106%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="has-modifier.html"><span class="token function">hasModifier</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><span data-unresolved-link="org.jetbrains.annotations/NonNls///PointingToDeclaration/"><span class="token annotation builtin">NonNls</span></span> </span>name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Tells if this object has the modifier with the given <a href="has-modifier.html">name</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-589054838%2FFunctions%2F-541351351" anchor-label="hasSuperclass" id="-589054838%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-superclass.html"><span>has</span><wbr></wbr><span><span>Superclass</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-589054838%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="has-superclass.html"><span class="token function">hasSuperclass</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Tells if this class has any explicitly declared superclass.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-140681822%2FFunctions%2F-541351351" anchor-label="implement" id="-140681822%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="implement.html"><span><span>implement</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-140681822%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="implement.html"><span class="token function">implement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">superInterface<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Makes a Java class represented by this <span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span> implement the given interface.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-691349361%2FFunctions%2F-541351351" anchor-label="implements" id="-691349361%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="implements.html"><span><span>implements</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-691349361%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">&quot;doesImplement&quot;</span></span></span><wbr></wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="implements.html"><span class="token function">implements</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">superInterface<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Tells if this class implements the given interface.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-661135363%2FFunctions%2F-541351351" anchor-label="implementsInterfaces" id="-661135363%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="implements-interfaces.html"><span>implements</span><wbr></wbr><span><span>Interfaces</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-661135363%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="implements-interfaces.html"><span class="token function">implementsInterfaces</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Tells if this class implements one or more interfaces.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1787109745%2FFunctions%2F-541351351" anchor-label="inGenericParams" id="-1787109745%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="in-generic-params.html"><span>in</span><wbr></wbr><span>Generic</span><wbr></wbr><span><span>Params</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1787109745%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span><span class="token punctuation">.</span><a href="in-generic-params.html"><span class="token function">inGenericParams</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Checks if this <span data-unresolved-link="com.intellij.psi/PsiElement///PointingToDeclaration/">PsiElement</span> is located inside a generic parameter list.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1984305116%2FFunctions%2F-541351351" anchor-label="isAnnotated" id="1984305116%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-annotated.html"><span>is</span><wbr></wbr><span><span>Annotated</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1984305116%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span><span class="token punctuation">.</span><a href="is-annotated.html"><span class="token function">isAnnotated</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cls<span class="token operator">: </span><a href="https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/Class.html">Class</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-annotation/index.html">Annotation</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Tells if this method is annotated with the given annotation.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="128528690%2FFunctions%2F-541351351" anchor-label="locate" id="128528690%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="locate.html"><span><span>locate</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="128528690%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiJavaFile///PointingToDeclaration/">PsiJavaFile</span><span class="token punctuation">.</span><a href="locate.html"><span class="token function">locate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">simpleName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token operator">?</span></div><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiJavaFile///PointingToDeclaration/">PsiJavaFile</span><span class="token punctuation">.</span><a href="locate.html"><span class="token function">locate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>simpleName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Locates a class by its simple name in the given Java file.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1163548159%2FFunctions%2F-541351351" anchor-label="makeFinal" id="-1163548159%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-final.html"><span>make</span><wbr></wbr><span><span>Final</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1163548159%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="com.google.errorprone.annotations/CanIgnoreReturnValue///PointingToDeclaration/"><span class="token annotation builtin">CanIgnoreReturnValue</span></span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="make-final.html"><span class="token function">makeFinal</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span></div><div class="brief "><p class="paragraph">Adds the <span data-unresolved-link="com.intellij.psi/PsiModifier/FINAL/#/PointingToDeclaration/"><code class="lang-kotlin">final</code></span> modifier.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-135098192%2FFunctions%2F-541351351" anchor-label="makePublic" id="-135098192%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-public.html"><span>make</span><wbr></wbr><span><span>Public</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-135098192%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="com.google.errorprone.annotations/CanIgnoreReturnValue///PointingToDeclaration/"><span class="token annotation builtin">CanIgnoreReturnValue</span></span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="make-public.html"><span class="token function">makePublic</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span></div><div class="brief "><p class="paragraph">Adds the <span data-unresolved-link="com.intellij.psi/PsiModifier/PUBLIC/#/PointingToDeclaration/"><code class="lang-kotlin">public</code></span> modifier.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-179879435%2FFunctions%2F-541351351" anchor-label="makeStatic" id="-179879435%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-static.html"><span>make</span><wbr></wbr><span><span>Static</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-179879435%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="com.google.errorprone.annotations/CanIgnoreReturnValue///PointingToDeclaration/"><span class="token annotation builtin">CanIgnoreReturnValue</span></span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="make-static.html"><span class="token function">makeStatic</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span></div><div class="brief "><p class="paragraph">Adds the <span data-unresolved-link="com.intellij.psi/PsiModifier/STATIC/#/PointingToDeclaration/"><code class="lang-kotlin">static</code></span> modifier.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-41804144%2FFunctions%2F-541351351" anchor-label="method" id="-41804144%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="method.html"><span><span>method</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-41804144%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="method.html"><span class="token function">method</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span></div><div class="brief "><p class="paragraph">Obtains a method declared directly in this class.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="784648032%2FFunctions%2F-541351351" anchor-label="methodWithSignature" id="784648032%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="method-with-signature.html"><span>method</span><wbr></wbr><span>With</span><wbr></wbr><span><span>Signature</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="784648032%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="method-with-signature.html"><span class="token function">methodWithSignature</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiMethod///PointingToDeclaration/">PsiMethod</span></div><div class="brief "><p class="paragraph">Returns a method from this <span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span> matching the given signature specified as <a href="method-with-signature.html">text</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="64086970%2FFunctions%2F-541351351" anchor-label="nested" id="64086970%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="nested.html"><span><span>nested</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="64086970%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="nested.html"><span class="token function">nested</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">simpleName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span></div><div class="brief "><p class="paragraph">Returns a nested class declared in this <span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2142342074%2FFunctions%2F-541351351" anchor-label="removePublic" id="-2142342074%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remove-public.html"><span>remove</span><wbr></wbr><span><span>Public</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2142342074%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="com.google.errorprone.annotations/CanIgnoreReturnValue///PointingToDeclaration/"><span class="token annotation builtin">CanIgnoreReturnValue</span></span></div></div><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span><span class="token punctuation">.</span><a href="remove-public.html"><span class="token function">removePublic</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiModifierListOwner///PointingToDeclaration/">PsiModifierListOwner</span></div><div class="brief "><p class="paragraph">Removes the <span data-unresolved-link="com.intellij.psi/PsiModifier/PUBLIC/#/PointingToDeclaration/"><code class="lang-kotlin">public</code></span> modifier.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-213012442%2FFunctions%2F-541351351" anchor-label="setIfAbsent" id="-213012442%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-if-absent.html"><span>set</span><wbr></wbr><span>If</span><wbr></wbr><span><span>Absent</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-213012442%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiModifierList///PointingToDeclaration/">PsiModifierList</span><span class="token punctuation">.</span><a href="set-if-absent.html"><span class="token function">setIfAbsent</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><span data-unresolved-link="org.jetbrains.annotations/NonNls///PointingToDeclaration/"><span class="token annotation builtin">NonNls</span></span> </span>modifier<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the given modifier to the list if it is not yet added.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-938476450%2FFunctions%2F-541351351" anchor-label="setSuperclass" id="-938476450%2FFunctions%2F-541351351" data-filterable-set=":psi-java/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":psi-java/main" data-filterable-set=":psi-java/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-superclass.html"><span>set</span><wbr></wbr><span><span>Superclass</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-938476450%2FFunctions%2F-541351351"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":psi-java/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="com.intellij.psi/PsiClass///PointingToDeclaration/">PsiClass</span><span class="token punctuation">.</span><a href="set-superclass.html"><span class="token function">setSuperclass</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">superClass<span class="token operator">: </span><span data-unresolved-link="com.intellij.psi/PsiJavaCodeReferenceElement///PointingToDeclaration/">PsiJavaCodeReferenceElement</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Makes this class extend the class specified by the given <a href="set-superclass.html">superClass</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright 2026 CodeMatters, Lda.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+sourceset_dependencies='{":psi-java/main":[]}'
