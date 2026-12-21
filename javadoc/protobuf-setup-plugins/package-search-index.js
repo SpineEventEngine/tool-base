@@ -1,0 +1,1 @@
+var packageSearchIndex = [{"l":"io.spine.tools.protobuf.gradle","url":"io/spine/tools/protobuf/gradle/package-summary.html"}, {"l":"io.spine.tools.protobuf.gradle.plugin","url":"io/spine/tools/protobuf/gradle/plugin/package-summary.html"}, {"l":"All packages","url":"index.html"}]
