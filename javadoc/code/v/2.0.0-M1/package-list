@@ -1,0 +1,4 @@
+$dokka.format:javadoc-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.code/SourceSetBasedName.Companion///PointingToDeclaration/io/spine/tools/code/SourceSetBasedName.Companion.html
+io.spine.tools.code
