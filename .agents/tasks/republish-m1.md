@@ -45,7 +45,7 @@ Packages and the Gradle Plugin Portal, and is attested. `master` keeps the versi
 - [x] Add `checkPluginTags` to `module.gradle.kts`, required by `check`.
 - [ ] Owner: remove `2.0.0-M1` of the 22 publications from Artifact Registry
       (`releases`) and from GitHub Packages, before the CI of the pull request runs.
-- [ ] Owner: `publishPlugins --validate-only` for the two fixed modules, with
+- [x] Owner: `publishPlugins --validate-only` for the two fixed modules, with
       the Portal credentials.
 - [ ] Merge; the `Publish` run uploads and attests the version.
 - [ ] Follow-up in `config`: validate the Portal publication before any upload.
@@ -63,3 +63,10 @@ Packages and the Gradle Plugin Portal, and is attested. `master` keeps the versi
 - 2026-12-21 — `Ensure license reports are updated` will be red on the pull request:
   with the version unchanged, `docs/dependencies/pom.xml` does not change. The check
   is not required for the merge.
+- 2026-12-21 — pull request #210 opened by the owner.
+- 2026-12-21 — the owner's dry run on this branch, with the keys of CI:
+  `publishPlugins --validate-only` passes for `jvm-tool-plugins` and for
+  `protobuf-setup-plugins`. For `jvm-tool-plugins` it fails with the `gradle` tag
+  put back, so the validation covers tags. Nothing was uploaded: the Portal still
+  has no version of the three plugins. An earlier run in a checkout at
+  `2.0.0-SNAPSHOT.460` passed with the task disabled, and proved nothing.

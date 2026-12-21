@@ -26,7 +26,21 @@ has to be removed from the Maven repositories and published anew.
 a forbidden tag. Before the first non-snapshot version, and after editing
 a `gradlePlugin { }` block, read the descriptions the build would send, and run
 `./gradlew publishPlugins --validate-only` with the Portal credentials under
-a non-snapshot version. Gradle documents the flag as validating without
-an upload; whether it reports a forbidden tag is not verified here. The Portal
-rejects a second upload of a version. The owner can delete a version from the
-page of the plugin within 7 days of its publication.
+a non-snapshot version. The flag asks the Portal to validate the plugins and
+uploads nothing. It reports a forbidden tag: confirmed 2026-12-21, when it
+accepted `io.spine.artifact-meta` at `2.0.0-M1` and rejected the same plugin
+with the tag `gradle` put back. Two traps:
+
+- Under a snapshot version `publishPlugins` is disabled, so the run passes
+  having checked nothing. Add `--console=plain` and look for the task without
+  `SKIPPED`.
+- The flag applies only to the task named before it. Repeat it after each task
+  path, or a task without it uploads for real.
+
+The keys are those of CI: `.github/keys/gradle-plugin-portal.secret.properties.gpg`,
+which `config` distributes, decrypted with the passphrase kept in the
+organization secret `GRADLE_PORTAL_CREDENTIALS_KEY`. Without them the task fails
+with "Missing publishing keys".
+
+The Portal rejects a second upload of a version. The owner can delete a version
+from the page of the plugin within 7 days of its publication.
