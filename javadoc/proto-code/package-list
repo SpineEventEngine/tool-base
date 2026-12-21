@@ -1,0 +1,7 @@
+$dokka.format:javadoc-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.proto.code/ProtoOption.Builder///PointingToDeclaration/io/spine/tools/proto/code/ProtoOption.Builder.html
+$dokka.location:io.spine.tools.proto.code/ProtoTypeName.Builder///PointingToDeclaration/io/spine/tools/proto/code/ProtoTypeName.Builder.html
+io.spine.tools.proto.code
+io.spine.tools.proto.fs
+io.spine.tools.proto.type

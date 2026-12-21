@@ -1,0 +1,1 @@
+var packageSearchIndex = [{"l":"io.spine.tools.proto.type","url":"io/spine/tools/proto/type/package-summary.html"}, {"l":"io.spine.tools.proto.fs","url":"io/spine/tools/proto/fs/package-summary.html"}, {"l":"io.spine.tools.proto.code","url":"io/spine/tools/proto/code/package-summary.html"}, {"l":"All packages","url":"index.html"}]
