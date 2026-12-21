@@ -1,0 +1,31 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.gradle.jvm.plugin////PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/index.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaExtension///PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-extension/index.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaExtension/ArtifactMetaExtension/#org.gradle.api.Project/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-extension/-artifact-meta-extension.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaExtension/addDependencies/#vararg(kotlin.String)/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-extension/add-dependencies.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaExtension/artifactId/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-extension/artifact-id.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaExtension/excludeConfigurations/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-extension/exclude-configurations.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaExtension/excludeConfigurations/#org.gradle.api.Action[io.spine.tools.gradle.jvm.plugin.ExcludeConfigurations]/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-extension/exclude-configurations.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaExtension/explicitDependencies/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-extension/explicit-dependencies.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaPlugin///PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-plugin/index.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaPlugin/ArtifactMetaPlugin/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-plugin/-artifact-meta-plugin.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ArtifactMetaPlugin/apply/#org.gradle.api.Project/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-artifact-meta-plugin/apply.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ExcludeConfigurations///PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-exclude-configurations/index.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ExcludeConfigurations/ExcludeConfigurations/#org.gradle.api.Project/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-exclude-configurations/-exclude-configurations.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ExcludeConfigurations/clear/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-exclude-configurations/clear.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ExcludeConfigurations/containing/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-exclude-configurations/containing.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ExcludeConfigurations/containing/#vararg(kotlin.String)/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-exclude-configurations/containing.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ExcludeConfigurations/named/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-exclude-configurations/named.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/ExcludeConfigurations/named/#vararg(kotlin.String)/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-exclude-configurations/named.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta.Companion///PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/-companion/index.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta.Companion/TASK_NAME/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/-companion/-t-a-s-k_-n-a-m-e.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta///PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/index.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta/WriteArtifactMeta/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/-write-artifact-meta.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta/artifactGroup/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/artifact-group.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta/artifactId/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/artifact-id.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta/artifactVersion/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/artifact-version.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta/dependencyCoordinates/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/dependency-coordinates.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta/outputDirectory/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/output-directory.html
+$dokka.location:io.spine.tools.gradle.jvm.plugin/WriteArtifactMeta/writeFile/#/PointingToDeclaration/jvm-tool-plugins/io.spine.tools.gradle.jvm.plugin/-write-artifact-meta/write-file.html
+io.spine.tools.gradle.jvm.plugin
