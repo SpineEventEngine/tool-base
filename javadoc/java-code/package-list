@@ -1,0 +1,8 @@
+$dokka.format:javadoc-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.java.code/Classpath.Builder///PointingToDeclaration/io/spine/tools/java/code/Classpath.Builder.html
+$dokka.location:io.spine.tools.java.code/JavaClassName.Builder///PointingToDeclaration/io/spine/tools/java/code/JavaClassName.Builder.html
+io.spine.tools.java
+io.spine.tools.java.code
+io.spine.tools.java.fs
+io.spine.tools.java.javadoc
