@@ -1,0 +1,1 @@
+var packageSearchIndex = [{"l":"io.spine.tools.kotlin","url":"io/spine/tools/kotlin/package-summary.html"}, {"l":"All packages","url":"index.html"}]

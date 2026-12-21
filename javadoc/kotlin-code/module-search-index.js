@@ -1,0 +1,1 @@
+var moduleSearchIndex = [{"l":"kotlin-code","url":"index.html"}]
