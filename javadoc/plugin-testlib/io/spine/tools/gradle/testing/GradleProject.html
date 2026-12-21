@@ -1,0 +1,645 @@
+<!DOCTYPE HTML>
+<!-- NewPage -->
+<html lang="en"><head>
+    <title>GradleProject 2.0.0-M1 API </title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="dc.created" content="2020-03-25">
+    <link rel="stylesheet" type="text/css" href="../../../../../stylesheet.css" title="Style">
+    <link rel="stylesheet" type="text/css" href="../../../../../dokka-javadoc-stylesheet.css" title="Style">
+    <link rel="stylesheet" type="text/css" href="../../../../../jquery/jquery-ui.css" title="Style">
+    <script type="text/javascript" src="../../../../../jquery/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="../../../../../jquery/jquery-migrate-3.4.0.min.js"></script>
+    <script type="text/javascript" src="../../../../../jquery/jquery-ui.js"></script>
+
+    <script type="text/javascript" src="../../../../../search.js"></script>
+    <script async type="text/javascript" src="../../../../../module-search-index.js"></script>
+    <script async type="text/javascript" src="../../../../../package-search-index.js"></script>
+    <script async type="text/javascript" src="../../../../../type-search-index.js"></script>
+    <script async type="text/javascript" src="../../../../../member-search-index.js"></script>
+    <script async type="text/javascript" src="../../../../../tag-search-index.js"></script>
+</head><body>
+<script type="text/javascript">
+var pathtoroot = "../../../../../";
+</script>
+<noscript>
+    <div>JavaScript is disabled on your browser.</div>
+</noscript><header role="banner">
+    <nav role="navigation">
+        <div class="fixedNav">
+            <!-- ========= START OF TOP NAVBAR ======= -->
+            <div class="topNav"><a id="navbar.top">
+                <!--   -->
+            </a>
+                <div class="skipNav"><a href="#skip.navbar.top" title="Skip navigation links">Skip navigation links</a>
+                </div>
+                <a id="navbar.top.firstrow">
+                    <!--   -->
+                </a>
+                <ul class="navList" title="Navigation">
+    <li><a href="../../../../../index.html">Overview</a></li>
+    
+    <li><a href="package-summary.html">Package</a></li>
+    
+    <li class="navBarCell1Rev">Class</li>
+    
+    <li><a href="package-tree.html">Tree</a></li>
+    
+    <li><a href="../../../../../deprecated.html">Deprecated</a></li>
+    <li><a href="../../../../../index-files/index-1.html">Index</a></li>
+    <li>Help</li>
+</ul></div>
+            <div class="subNav">
+<ul class="navList" id="allclasses_navbar_top" style="display: block;">
+    <li><a href="../../../../../allclasses.html">All&nbsp;Classes</a></li>
+</ul>
+
+<ul class="navListSearch">
+<li><label for="search">SEARCH:</label>
+<input type="text" id="search" value="search" class="ui-autocomplete-input" autocomplete="off" placeholder="Search">
+<input type="reset" id="reset" value="reset">
+</li>
+</ul>
+<div>
+<script type="text/javascript"><!--
+  allClassesLink = document.getElementById("allclasses_navbar_top");
+  if(window==top) {
+    allClassesLink.style.display = "block";
+  }
+  else {
+    allClassesLink.style.display = "none";
+  }
+  //-->
+</script>
+<noscript>
+<div>JavaScript is disabled on your browser.</div>
+</noscript>
+</div>
+<a id="skip.navbar.top">
+<!--   -->
+</a></div><!-- ========= END OF TOP NAVBAR ========= -->
+        </div>
+        <div class="navPadding">&nbsp;</div>
+        <script type="text/javascript"><!--
+        $('.navPadding').css('padding-top', $('.fixedNav').css("height"));
+        //-->
+        </script>
+    </nav>
+</header>
+
+<main role="main">
+    <div class="header">
+        <div class="subTitle"><span class="packageLabelInType">Package</span>&nbsp;<a href="package-summary.html">io.spine.tools.gradle.testing</a></div>
+        <h2 title="Class GradleProject" class="title">Class GradleProject</h2>
+    </div>
+    <div class="contentContainer">
+        <!-- <ul class="inheritance">
+            <li>java.lang.Object</li>
+            <li>
+                <ul class="inheritance">
+                    <li>adaptation.Adaptation</li>
+                </ul>
+            </li>
+        </ul> TODO inheritance tree -->
+        <div class="description">
+            <ul class="blockList">
+                <li class="blockList">
+                    
+                    <dl>
+                        <dt>All Implemented Interfaces:</dt>
+                        <dd>
+                            
+                        </dd>
+                    </dl>
+                    
+                    <hr>
+                    <pre class="wrap-overflow">
+
+public final class <span class="typeNameLabel"><a href=GradleProject.html>GradleProject</a></span>
+
+                    </pre>
+                    <div class="block"><p>Allows configuring a Gradle project for testing needs.</p><p>The project operates in the <a href=GradleProject.html#setupAt(java.io.File)>given directory</a> and allows executing Gradle tasks.</p><p>The configuration of the project starts with the call to the <a href=GradleProject.html#setupAt(java.io.File)>setupAt</a> method, which accepts the directory where the project would be placed. The method returns <a href=GradleProjectSetup.html>GradleProjectSetup</a> which is used for tuning the project to be created.</p><p>Plugin code exercised through Gradle TestKit runs in a separate worker JVM, which JaCoCo/Kover do not instrument by default, so that out-of-process execution is otherwise not credited to coverage. This library attaches the JaCoCo agent to the worker JVM automatically — for builds started by <a href=GradleProject.html#executeTask(io.spine.tools.gradle.task.TaskName)>executeTask</a> and <a href=GradleProject.html#executeAndFail(io.spine.tools.gradle.task.TaskName)>executeAndFail</a> of this class as well as by runGradleBuild — but only when the test JVM is started with two system properties, which the consuming build is responsible for setting:</p><ul><li><p><a href=TestKitCoverage.html#AGENT_PROPERTY>TestKitCoverage.AGENT_PROPERTY</a> — the absolute path to the standalone JaCoCo     agent JAR, that is, the artifact <code>org.jacoco:org.jacoco.agent:&lt;version&gt;:runtime</code>.</p></li><li><p><a href=TestKitCoverage.html#EXEC_DIR_PROPERTY>TestKitCoverage.EXEC_DIR_PROPERTY</a> — the directory into which the worker should     write its execution data. The harness creates a single per-module <code>testkit.exec</code>     file inside it.</p></li></ul><p>When either of these properties is absent, the harness is a no-op, so ordinary runs and consumers that do not opt in are unaffected. A build started from <a href=GradleProject.html#runner>runner</a> directly gets no agent.</p><p>The snippet below is a self-contained Gradle (Kotlin DSL) setup that a module running TestKit-based tests can copy into its <code>build.gradle.kts</code>. Pin the agent to the same JaCoCo version your coverage tooling uses. The snippet spells out the property names held by <a href=TestKitCoverage.html>TestKitCoverage</a>, because a build script does not see the classes of this library.</p><pre><code>import java.util.concurrent.atomic.AtomicBoolean
+
+// A resolvable, non-consumable configuration holding the standalone agent JAR.
+val testKitJacocoAgent: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+dependencies {
+    testKitJacocoAgent(&quot;org.jacoco:org.jacoco.agent:0.8.15:runtime&quot;)
+}
+
+val agentJar = testKitJacocoAgent.elements.map { it.single().asFile.absolutePath }
+val execDir = layout.buildDirectory.dir(&quot;jacoco-testkit&quot;)
+
+// Wipe the exec directory at most once per build, from the first Test task
+// that actually executes. The workers append to a single per-module exec
+// file, so several TestKit tasks accumulate into it instead of erasing one
+// another. (A `dependsOn` clean task would also delete the file on up-to-date
+// or cached runs that never regenerate it.)
+val cleaned = AtomicBoolean(false)
+
+tasks.withType&lt;Test&gt;().configureEach {
+    inputs.files(testKitJacocoAgent)
+    // Worker `.exec` data is flushed out-of-process on daemon shutdown, after
+    // the task action, so it cannot be a declared output: a cache hit would
+    // skip execution and drop the coverage.
+    outputs.cacheIf(&quot;TestKit worker coverage cannot be a declared output&quot;) { false }
+    doFirst {
+        val dir = execDir.get().asFile
+        if (cleaned.compareAndSet(false, true)) {
+            dir.deleteRecursively() // Drop stale worker coverage from a previous run.
+        }
+        dir.mkdirs()
+        systemProperty(&quot;io.spine.tools.gradle.testkit.coverage.agent&quot;, agentJar.get())
+        systemProperty(&quot;io.spine.tools.gradle.testkit.coverage.execDir&quot;, dir.absolutePath)
+    }
+}</code></pre><p>The agent writes binary JaCoCo execution data (the <code>testkit.exec</code> file); feed that file into your coverage report (JaCoCo or Kover) as an additional binary report, so the out-of-process worker coverage is merged with the in-process test coverage.</p><p>Within the SpineEventEngine organisation this wiring is already provided by the <code>io.spine.gradle.testing.enableTestKitCoverage</code> Gradle extension that ships in <code>config</code>'s <code>buildSrc</code>, and the produced files are merged into Kover reports by <code>KoverConfig</code>. Consumers outside that setup can use the snippet above instead.</p><p>The TestKit directory is the Gradle user home of the worker builds. A project set up with <a href=GradleProjectSetup.html#withSharedTestKitDirectory(java.io.File)>GradleProjectSetup.withSharedTestKitDirectory</a> uses the directory given there, or <code>caches/spine-testkit</code> under the Gradle user home if given none. Other builds started by this class and by runGradleBuild use the directory TestKit picks: the one named by Gradle's <code>org.gradle.testkit.dir</code> system property of the test JVM, or one under the temporary directory of the <code>Test</code> task without it. This choice is independent of the coverage setup above.</p></div>
+
+                    <dl>
+
+                    
+
+                    
+
+                    </dl>
+                </li>
+            </ul>
+        </div>
+        <div class="summary">
+            <ul class="blockList">
+                <li class="blockList">
+                <!-- ======== NESTED CLASS SUMMARY ======== -->
+                    
+                    <section role="region">
+                        <ul class="blockList">
+                            <li class="blockList"><a id="nested.class.summary">
+                                <!--   -->
+                            </a>
+                                <h3>Nested Class Summary</h3>
+                                <div class="memberSummary">
+                                    <table>
+                                        <caption><span>Nested Classes</span><span class="tabEnd">&nbsp;</span></caption>
+                                        <tr>
+                                            <th class="colFirst" scope="col">Modifier and Type</th>
+                                            <th class="colSecond" scope="col">Class</th>
+                                            <th class="colLast" scope="col">Description</th>
+                                        </tr>
+                                        
+                                    </table>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                    
+                    <!-- =========== FIELD SUMMARY =========== -->
+                    
+                    <section role="region">
+                        <ul class="blockList">
+                            <li class="blockList"><a id="field.summary">
+                                <!--   -->
+                            </a>
+                                <h3>Field Summary</h3>
+                                <div class="memberSummary">
+                                    <table>
+                                        <caption><span>Fields</span><span class="tabEnd">&nbsp;</span></caption>
+                                        <tr>
+                                            <th class="colFirst" scope="col">Modifier and Type</th>
+                                            <th class="colSecond" scope="col">Field</th>
+                                            <th class="colLast" scope="col">Description</th>
+                                        </tr>
+                                        
+                                        <tr class="altColor">
+                                            <td class="colFirst"><code>public final static <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/String.html>String</a></code></td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#javaPlugin>javaPlugin</a></code></th>
+                                            <td class="colLast"></td>
+                                        </tr>
+                                        
+                                        <tr class="rowColor">
+                                            <td class="colFirst"><code>public final static <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/String.html>String</a></code></td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#protobufPlugin>protobufPlugin</a></code></th>
+                                            <td class="colLast"></td>
+                                        </tr>
+                                        
+                                        <tr class="altColor">
+                                            <td class="colFirst"><code>private final <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/String.html>String</a></code></td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#directoryName>directoryName</a></code></th>
+                                            <td class="colLast"></td>
+                                        </tr>
+                                        
+                                        <tr class="rowColor">
+                                            <td class="colFirst"><code>private final GradleRunner</code></td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#runner>runner</a></code></th>
+                                            <td class="colLast"></td>
+                                        </tr>
+                                        
+                                        <tr class="altColor">
+                                            <td class="colFirst"><code>private final <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/io/File.html>File</a></code></td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#projectDir>projectDir</a></code></th>
+                                            <td class="colLast"></td>
+                                        </tr>
+                                        
+                                    </table>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                    
+                    <!-- ======== CONSTRUCTOR SUMMARY ======== -->
+                    
+                    <section role="region">
+                        <ul class="blockList">
+                            <li class="blockList"><a id="constructor.summary">
+                                <!--   -->
+                            </a>
+                                <h3>Constructor Summary</h3>
+                                <div class="memberSummary">
+                                    <table>
+                                        <caption><span>Constructors</span><span class="tabEnd">&nbsp;</span></caption>
+                                        <tbody>
+                                        <tr>
+                                            <th class="colFirst" scope="col">Constructor</th>
+                                            <th class="colLast" scope="col">Description</th>
+                                        </tr>
+
+                                        
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                    
+                    <!-- =========== ENUM CONSTANT SUMMARY =========== -->
+                    
+                    <section role="region">
+                        <ul class="blockList">
+                            <li class="blockList"><a id="enum.constant.summary">
+                                <!--   -->
+                            </a>
+                                <h3>Enum Constant Summary</h3>
+                                <table class="memberSummary">
+                                    <caption><span>Enum Constants</span><span class="tabEnd">&nbsp;</span></caption>
+                                    <tr>
+                                        <th class="colFirst" scope="col">Enum Constant</th>
+                                        <th class="colLast" scope="col">Description</th>
+                                    </tr>
+                                    
+                                </table>
+                            </li>
+                        </ul>
+                    </section>
+                    
+                    <!-- ========== METHOD SUMMARY =========== -->
+                    
+                    <section role="region">
+                        <ul class="blockList">
+                            <li class="blockList"><a id="method.summary">
+                                <!--   -->
+                            </a>
+                                <h3>Method Summary</h3>
+                                <div class="memberSummary">
+                                    <div role="tablist" aria-orientation="horizontal">
+                                        <button role="tab" aria-selected="true" aria-controls="memberSummary_tabpanel" tabindex="0" onkeydown="switchTab(event)" id="t0" class="activeTableTab">All Methods</button>
+                                        <!-- TODO: Instance and Concrete Methods #1118 -->
+                                    </div>
+                                    <div id="memberSummary_tabpanel" role="tabpanel">
+                                    <table aria-labelledby="t0">
+                                        <tr>
+                                            <th class="colFirst" scope="col">Modifier and Type</th>
+                                            <th class="colSecond" scope="col">Method</th>
+                                            <th class="colLast" scope="col">Description</th>
+                                        </tr>
+                                        
+                                        <tr id="i0" class="altColor">
+                                            <td class="colFirst"><code>final <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/String.html>String</a></code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#getDirectoryName()>getDirectoryName</a>() </code>
+                                            </th>
+                                            <td class="colLast">The name of the project directory which is used for identifying the project during debug time.</td>
+                                        </tr>
+                                        
+                                        <tr id="i1" class="rowColor">
+                                            <td class="colFirst"><code>final GradleRunner</code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#getRunner()>getRunner</a>() </code>
+                                            </th>
+                                            <td class="colLast">The runner for executing tasks.</td>
+                                        </tr>
+                                        
+                                        <tr id="i2" class="altColor">
+                                            <td class="colFirst"><code>final <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/io/File.html>File</a></code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#getProjectDir()>getProjectDir</a>() </code>
+                                            </th>
+                                            <td class="colLast">The directory of this project.</td>
+                                        </tr>
+                                        
+                                        <tr id="i3" class="rowColor">
+                                            <td class="colFirst"><code>final BuildResult</code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#executeTask(io.spine.tools.gradle.task.TaskName)>executeTask</a>(TaskName task) </code>
+                                            </th>
+                                            <td class="colLast">Executes the task with the given name.</td>
+                                        </tr>
+                                        
+                                        <tr id="i4" class="altColor">
+                                            <td class="colFirst"><code>final BuildResult</code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#executeAndFail(io.spine.tools.gradle.task.TaskName)>executeAndFail</a>(TaskName task) </code>
+                                            </th>
+                                            <td class="colLast">Executes the task with the given name and returns the failed build result.</td>
+                                        </tr>
+                                        
+                                        <tr id="i5" class="rowColor">
+                                            <td class="colFirst"><code><a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/String.html>String</a></code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#toString()>toString</a>() </code>
+                                            </th>
+                                            <td class="colLast">Returns <a href=GradleProject.html#directoryName>directoryName</a>.</td>
+                                        </tr>
+                                        
+                                        <tr id="i6" class="altColor">
+                                            <td class="colFirst"><code>final static <a href=GradleProjectSetup.html>GradleProjectSetup</a></code>
+                                            </td>
+                                            <th class="colSecond" scope="row"><code><a href=GradleProject.html#setupAt(java.io.File)>setupAt</a>(<a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/io/File.html>File</a> projectDir) </code>
+                                            </th>
+                                            <td class="colLast">Starts creation of a new the project.</td>
+                                        </tr>
+                                        
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <ul class="blockList">
+                                
+                                    <li class="blockList"><a id="methods.inherited.from.class.java.lang.Object">
+                                        <!--   -->
+                                    </a>
+                                        <h3>Methods inherited from class&nbsp;java.lang.Object</h3>
+                                        <code>clone, equals, finalize, getClass, hashCode, notify, notifyAll, toString,
+                                            wait, wait, wait</code></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </section>
+                    
+                </li>
+            </ul>
+        </div>
+        <div class="details">
+            <ul class="blockList">
+                <li class="blockList">
+                    <!-- ========= CONSTRUCTOR DETAIL ======== -->
+                    
+                    <section role="region">
+                        <ul class="blockList">
+                            <li class="blockList"><a id="constructor.detail">
+                                <!--   -->
+                            </a>
+                                <h3>Constructor Detail</h3>
+                                
+                            </li>
+                        </ul>
+                    </section>
+                    
+                    <!-- ============ METHOD DETAIL ========== -->
+                    
+                    <section role="region">
+                        <ul class="blockList">
+                            <li class="blockList"><a id="method.detail">
+                                <!--   -->
+                            </a>
+                                <h3>Method Detail</h3>
+                                
+                                <a id="getDirectoryName()">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockList"
+                                          >
+                                    <li class="blockList">
+                                        <h4>getDirectoryName</h4>
+                                        <pre class="methodSignature"> final <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/String.html>String</a> <a href=GradleProject.html#getDirectoryName()>getDirectoryName</a>()</pre>
+                                        <div class="block"><p>The name of the project directory which is used for identifying the project during debug time.</p><p>If the project was loaded from resources, this value contains the name of the resource directory. Otherwise, it contains the short name of a temporary directory used for running the project.</p></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="getRunner()">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockList"
+                                          >
+                                    <li class="blockList">
+                                        <h4>getRunner</h4>
+                                        <pre class="methodSignature"> final GradleRunner <a href=GradleProject.html#getRunner()>getRunner</a>()</pre>
+                                        <div class="block"><p>The runner for executing tasks.</p><p>A build started from the runner directly, rather than by <a href=GradleProject.html#executeTask(io.spine.tools.gradle.task.TaskName)>executeTask</a> or <a href=GradleProject.html#executeAndFail(io.spine.tools.gradle.task.TaskName)>executeAndFail</a>, runs without the TestKit coverage agent.</p></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="getProjectDir()">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockList"
+                                          >
+                                    <li class="blockList">
+                                        <h4>getProjectDir</h4>
+                                        <pre class="methodSignature"> final <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/io/File.html>File</a> <a href=GradleProject.html#getProjectDir()>getProjectDir</a>()</pre>
+                                        <div class="block"><p>The directory of this project.</p></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="executeTask(io.spine.tools.gradle.task.TaskName)">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockList"
+                                          >
+                                    <li class="blockList">
+                                        <h4>executeTask</h4>
+                                        <pre class="methodSignature">@CanIgnoreReturnValue() final BuildResult <a href=GradleProject.html#executeTask(io.spine.tools.gradle.task.TaskName)>executeTask</a>(TaskName task)</pre>
+                                        <div class="block"><p>Executes the task with the given name.</p></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="executeAndFail(io.spine.tools.gradle.task.TaskName)">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockList"
+                                          >
+                                    <li class="blockList">
+                                        <h4>executeAndFail</h4>
+                                        <pre class="methodSignature">@CanIgnoreReturnValue() final BuildResult <a href=GradleProject.html#executeAndFail(io.spine.tools.gradle.task.TaskName)>executeAndFail</a>(TaskName task)</pre>
+                                        <div class="block"><p>Executes the task with the given name and returns the failed build result.</p></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="toString()">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockList"
+                                          >
+                                    <li class="blockList">
+                                        <h4>toString</h4>
+                                        <pre class="methodSignature"> <a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/lang/String.html>String</a> <a href=GradleProject.html#toString()>toString</a>()</pre>
+                                        <div class="block"><p>Returns <a href=GradleProject.html#directoryName>directoryName</a>.</p></div>
+
+                                        <dl>
+
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                                <a id="setupAt(java.io.File)">
+                                    <!--   -->
+                                </a>
+                                <ul class=
+                                              "blockListLast"
+                                          >
+                                    <li class="blockList">
+                                        <h4>setupAt</h4>
+                                        <pre class="methodSignature"> final static <a href=GradleProjectSetup.html>GradleProjectSetup</a> <a href=GradleProject.html#setupAt(java.io.File)>setupAt</a>(<a href=https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/io/File.html>File</a> projectDir)</pre>
+                                        <div class="block"><p>Starts creation of a new the project.</p></div>
+
+                                        <dl>
+
+                                        
+                                            <dt><span class="paramLabel">Parameters:</span></dt>
+                                            
+                                            
+                                            <dd><code>projectDir</code> - <pre><code>      file system directory under which the project will be created</code></pre></dd>
+                                            
+                                            
+                                        
+
+                                        
+
+                                        
+
+                                        </dl>
+                                    </li>
+                                </ul>
+                                
+                            </li>
+                        </ul>
+                    </section>
+                    
+                </li>
+            </ul>
+        </div>
+    </div>
+</main>
+<footer role="contentinfo">
+    <nav role="navigation">
+        <!-- ======= START OF BOTTOM NAVBAR ====== -->
+        <div class="bottomNav"><a id="navbar.bottom">
+            <!--   -->
+        </a>
+            <div class="skipNav"><a href="#skip.navbar.bottom" title="Skip navigation links">Skip navigation links</a>
+            </div>
+            <a id="navbar.bottom.firstrow">
+                <!--   -->
+            </a>
+            <ul class="navList" title="Navigation">
+    <li><a href="../../../../../index.html">Overview</a></li>
+    
+    <li><a href="package-summary.html">Package</a></li>
+    
+    <li class="navBarCell1Rev">Class</li>
+    
+    <li><a href="package-tree.html">Tree</a></li>
+    
+    <li><a href="../../../../../deprecated.html">Deprecated</a></li>
+    <li><a href="../../../../../index-files/index-1.html">Index</a></li>
+    <li>Help</li>
+</ul></div>
+        <a id="skip.navbar.bottom">
+            <!--   -->
+        </a>
+        <div class="subNav">
+<ul class="navList" id="allclasses_navbar_top" style="display: block;">
+    <li><a href="../../../../../allclasses.html">All&nbsp;Classes</a></li>
+</ul>
+<div>
+<script type="text/javascript"><!--
+  allClassesLink = document.getElementById("allclasses_navbar_top");
+  if(window==top) {
+    allClassesLink.style.display = "block";
+  }
+  else {
+    allClassesLink.style.display = "none";
+  }
+  //-->
+</script>
+<noscript>
+<div>JavaScript is disabled on your browser.</div>
+</noscript>
+</div>
+<a id="skip.navbar.top">
+<!--   -->
+</a></div><!-- ======== END OF BOTTOM NAVBAR ======= -->
+    </nav>
+</footer><ul class="ui-autocomplete ui-front ui-menu ui-widget ui-widget-content" id="ui-id-1" tabindex="0"
+    style="display: none;"></ul>
+<span role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></span>
+</body>
+</html>
