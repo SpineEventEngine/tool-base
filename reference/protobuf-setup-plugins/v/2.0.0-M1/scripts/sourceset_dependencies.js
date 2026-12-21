@@ -1,0 +1,1 @@
+sourceset_dependencies='{":protobuf-setup-plugins/main":[]}'
