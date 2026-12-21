@@ -1,0 +1,4 @@
+$dokka.format:javadoc-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.gradle.lib/LibraryCompilationSettings.Companion///PointingToDeclaration/io/spine/tools/gradle/lib/LibraryCompilationSettings.Companion.html
+io.spine.tools.gradle.lib
