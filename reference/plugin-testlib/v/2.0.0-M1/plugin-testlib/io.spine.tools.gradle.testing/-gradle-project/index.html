@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>GradleProject</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../../../images/logo-icon.svg">
+<link href="../../../styles/custom-styles.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../../index.html" tabindex="1">
+                    plugin-testlib
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+2.0.0-M1        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":plugin-testlib/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":plugin-testlib/main"
+                                       data-filter=":plugin-testlib/main"/>
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    plugin-testlib
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="plugin-testlib::io.spine.tools.gradle.testing/GradleProject///PointingToDeclaration//459977433">
+  <div class="breadcrumbs"><a href="../../../index.html">plugin-testlib</a><span class="delimiter">/</span><a href="../index.html">io.spine.tools.gradle.testing</a><span class="delimiter">/</span><span class="current">GradleProject</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Gradle</span><wbr></wbr><span><span>Project</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":plugin-testlib/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">GradleProject</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/SpineEventEngine/tool-base/tree/master/plugin-testlib/src/main/kotlin/io/spine/tools/gradle/testing/GradleProject.kt#L121">source</a>)</span></span></div><p class="paragraph">Allows configuring a Gradle project for testing needs.</p><p class="paragraph">The project operates in the <a href="-companion/setup-at.html">given directory</a> and allows executing Gradle tasks.</p><p class="paragraph">The configuration of the project starts with the call to the <a href="-companion/setup-at.html">setupAt</a> method, which accepts the directory where the project would be placed. The method returns <a href="../-gradle-project-setup/index.html">GradleProjectSetup</a> which is used for tuning the project to be created.</p><h2 class="">TestKit worker coverage</h2><p class="paragraph">Plugin code exercised through Gradle TestKit runs in a separate worker JVM, which JaCoCo/Kover do not instrument by default, so that out-of-process execution is otherwise not credited to coverage. This library attaches the JaCoCo agent to the worker JVM automatically — for builds started by <a href="execute-task.html">executeTask</a> and <a href="execute-and-fail.html">executeAndFail</a> of this class as well as by <a href="../run-gradle-build.html">runGradleBuild</a> — but only when the test JVM is started with two system properties, which the consuming build is responsible for setting:</p><ul><li><p class="paragraph"><a href="../-test-kit-coverage/-a-g-e-n-t_-p-r-o-p-e-r-t-y.html">TestKitCoverage.AGENT_PROPERTY</a> — the absolute path to the standalone JaCoCo     agent JAR, that is, the artifact <code class="lang-kotlin">org.jacoco:org.jacoco.agent:&lt;version&gt;:runtime</code>.</p></li><li><p class="paragraph"><a href="../-test-kit-coverage/-e-x-e-c_-d-i-r_-p-r-o-p-e-r-t-y.html">TestKitCoverage.EXEC_DIR_PROPERTY</a> — the directory into which the worker should     write its execution data. The harness creates a single per-module <code class="lang-kotlin">testkit.exec</code>     file inside it.</p></li></ul><p class="paragraph">When either of these properties is absent, the harness is a no-op, so ordinary runs and consumers that do not opt in are unaffected. A build started from <a href="runner.html">runner</a> directly gets no agent.</p><p class="paragraph">The snippet below is a self-contained Gradle (Kotlin DSL) setup that a module running TestKit-based tests can copy into its <code class="lang-kotlin">build.gradle.kts</code>. Pin the agent to the same JaCoCo version your coverage tooling uses. The snippet spells out the property names held by <a href="../-test-kit-coverage/index.html">TestKitCoverage</a>, because a build script does not see the classes of this library.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">import java.util.concurrent.atomic.AtomicBoolean<br><br>// A resolvable, non-consumable configuration holding the standalone agent JAR.<br>val testKitJacocoAgent: Configuration by configurations.creating {<br>    isCanBeConsumed = false<br>    isCanBeResolved = true<br>}<br>dependencies {<br>    testKitJacocoAgent(&quot;org.jacoco:org.jacoco.agent:0.8.15:runtime&quot;)<br>}<br><br>val agentJar = testKitJacocoAgent.elements.map { it.single().asFile.absolutePath }<br>val execDir = layout.buildDirectory.dir(&quot;jacoco-testkit&quot;)<br><br>// Wipe the exec directory at most once per build, from the first Test task<br>// that actually executes. The workers append to a single per-module exec<br>// file, so several TestKit tasks accumulate into it instead of erasing one<br>// another. (A `dependsOn` clean task would also delete the file on up-to-date<br>// or cached runs that never regenerate it.)<br>val cleaned = AtomicBoolean(false)<br><br>tasks.withType&lt;Test&gt;().configureEach {<br>    inputs.files(testKitJacocoAgent)<br>    // Worker `.exec` data is flushed out-of-process on daemon shutdown, after<br>    // the task action, so it cannot be a declared output: a cache hit would<br>    // skip execution and drop the coverage.<br>    outputs.cacheIf(&quot;TestKit worker coverage cannot be a declared output&quot;) { false }<br>    doFirst {<br>        val dir = execDir.get().asFile<br>        if (cleaned.compareAndSet(false, true)) {<br>            dir.deleteRecursively() // Drop stale worker coverage from a previous run.<br>        }<br>        dir.mkdirs()<br>        systemProperty(&quot;io.spine.tools.gradle.testkit.coverage.agent&quot;, agentJar.get())<br>        systemProperty(&quot;io.spine.tools.gradle.testkit.coverage.execDir&quot;, dir.absolutePath)<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">The agent writes binary JaCoCo execution data (the <code class="lang-kotlin">testkit.exec</code> file); feed that file into your coverage report (JaCoCo or Kover) as an additional binary report, so the out-of-process worker coverage is merged with the in-process test coverage.</p><p class="paragraph">Within the SpineEventEngine organisation this wiring is already provided by the <code class="lang-kotlin">io.spine.gradle.testing.enableTestKitCoverage</code> Gradle extension that ships in <code class="lang-kotlin">config</code>'s <code class="lang-kotlin">buildSrc</code>, and the produced files are merged into Kover reports by <code class="lang-kotlin">KoverConfig</code>. Consumers outside that setup can use the snippet above instead.</p><h2 class="">TestKit directory</h2><p class="paragraph">The TestKit directory is the Gradle user home of the worker builds. A project set up with <a href="../-gradle-project-setup/with-shared-test-kit-directory.html">GradleProjectSetup.withSharedTestKitDirectory</a> uses the directory given there, or <code class="lang-kotlin">caches/spine-testkit</code> under the Gradle user home if given none. Other builds started by this class and by <a href="../run-gradle-build.html">runGradleBuild</a> use the directory TestKit picks: the one named by Gradle's <code class="lang-kotlin">org.gradle.testkit.dir</code> system property of the test JVM, or one under the temporary directory of the <code class="lang-kotlin">Test</code> task without it. This choice is independent of the coverage setup above.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":plugin-testlib/main" data-filterable-set=":plugin-testlib/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-gradle-project-setup/index.html"><span>Gradle</span><wbr></wbr><span>Project</span><wbr></wbr><span><span>Setup</span></span></a></div></span></div><div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1313180863%2FClasslikes%2F459977433" anchor-label="Companion" id="-1313180863%2FClasslikes%2F459977433" data-filterable-set=":plugin-testlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":plugin-testlib/main" data-filterable-set=":plugin-testlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1313180863%2FClasslikes%2F459977433"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":plugin-testlib/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1472641054%2FProperties%2F459977433" anchor-label="directoryName" id="-1472641054%2FProperties%2F459977433" data-filterable-set=":plugin-testlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":plugin-testlib/main" data-filterable-set=":plugin-testlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="directory-name.html"><span>directory</span><wbr></wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1472641054%2FProperties%2F459977433"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":plugin-testlib/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="directory-name.html">directoryName</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">The name of the project directory which is used for identifying the project during debug time.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="973955308%2FProperties%2F459977433" anchor-label="projectDir" id="973955308%2FProperties%2F459977433" data-filterable-set=":plugin-testlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":plugin-testlib/main" data-filterable-set=":plugin-testlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="project-dir.html"><span>project</span><wbr></wbr><span><span>Dir</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="973955308%2FProperties%2F459977433"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":plugin-testlib/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="project-dir.html">projectDir</a><span class="token operator">: </span><a href="https://cr.openjdk.org/~iris/se/17/latestSpec/api/java.base/java/io/File.html">File</a></div><div class="brief "><p class="paragraph">The directory of this project.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="980888944%2FProperties%2F459977433" anchor-label="runner" id="980888944%2FProperties%2F459977433" data-filterable-set=":plugin-testlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":plugin-testlib/main" data-filterable-set=":plugin-testlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="runner.html"><span><span>runner</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="980888944%2FProperties%2F459977433"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":plugin-testlib/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="runner.html">runner</a><span class="token operator">: </span><span data-unresolved-link="org.gradle.testkit.runner/GradleRunner///PointingToDeclaration/">GradleRunner</span></div><div class="brief "><p class="paragraph">The runner for executing tasks.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-730098070%2FFunctions%2F459977433" anchor-label="executeAndFail" id="-730098070%2FFunctions%2F459977433" data-filterable-set=":plugin-testlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":plugin-testlib/main" data-filterable-set=":plugin-testlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="execute-and-fail.html"><span>execute</span><wbr></wbr><span>And</span><wbr></wbr><span><span>Fail</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-730098070%2FFunctions%2F459977433"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":plugin-testlib/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="com.google.errorprone.annotations/CanIgnoreReturnValue///PointingToDeclaration/"><span class="token annotation builtin">CanIgnoreReturnValue</span></span></div></div><span class="token keyword">fun </span><a href="execute-and-fail.html"><span class="token function">executeAndFail</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">task<span class="token operator">: </span><span data-unresolved-link="io.spine.tools.gradle.task/TaskName///PointingToDeclaration/">TaskName</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.testkit.runner/BuildResult///PointingToDeclaration/">BuildResult</span></div><div class="brief "><p class="paragraph">Executes the task with the given name and returns the failed build result.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1925618614%2FFunctions%2F459977433" anchor-label="executeTask" id="-1925618614%2FFunctions%2F459977433" data-filterable-set=":plugin-testlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":plugin-testlib/main" data-filterable-set=":plugin-testlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="execute-task.html"><span>execute</span><wbr></wbr><span><span>Task</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1925618614%2FFunctions%2F459977433"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":plugin-testlib/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="com.google.errorprone.annotations/CanIgnoreReturnValue///PointingToDeclaration/"><span class="token annotation builtin">CanIgnoreReturnValue</span></span></div></div><span class="token keyword">fun </span><a href="execute-task.html"><span class="token function">executeTask</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">task<span class="token operator">: </span><span data-unresolved-link="io.spine.tools.gradle.task/TaskName///PointingToDeclaration/">TaskName</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.testkit.runner/BuildResult///PointingToDeclaration/">BuildResult</span></div><div class="brief "><p class="paragraph">Executes the task with the given name.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="734226676%2FFunctions%2F459977433" anchor-label="toString" id="734226676%2FFunctions%2F459977433" data-filterable-set=":plugin-testlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":plugin-testlib/main" data-filterable-set=":plugin-testlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr></wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="734226676%2FFunctions%2F459977433"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":plugin-testlib/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Returns <a href="directory-name.html">directoryName</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright 2026 CodeMatters, Lda.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
