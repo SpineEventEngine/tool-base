@@ -1,0 +1,31 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.psi////PointingToDeclaration/psi/io.spine.tools.psi/index.html
+$dokka.location:io.spine.tools.psi//addFirst/com.intellij.psi.PsiElement#com.intellij.psi.PsiElement/PointingToDeclaration/psi/io.spine.tools.psi/add-first.html
+$dokka.location:io.spine.tools.psi//codeStyleManager/com.intellij.openapi.project.Project#/PointingToDeclaration/psi/io.spine.tools.psi/code-style-manager.html
+$dokka.location:io.spine.tools.psi//codeStyleSettings/com.intellij.openapi.project.Project#/PointingToDeclaration/psi/io.spine.tools.psi/code-style-settings.html
+$dokka.location:io.spine.tools.psi//content/com.intellij.psi.PsiFile#/PointingToDeclaration/psi/io.spine.tools.psi/content.html
+$dokka.location:io.spine.tools.psi//convertLineSeparators/kotlin.String#/PointingToDeclaration/psi/io.spine.tools.psi/convert-line-separators.html
+$dokka.location:io.spine.tools.psi//document/com.intellij.psi.PsiElement#/PointingToDeclaration/psi/io.spine.tools.psi/document.html
+$dokka.location:io.spine.tools.psi//document/com.intellij.psi.PsiFile#/PointingToDeclaration/psi/io.spine.tools.psi/document.html
+$dokka.location:io.spine.tools.psi//documentManager/com.intellij.openapi.project.Project#/PointingToDeclaration/psi/io.spine.tools.psi/document-manager.html
+$dokka.location:io.spine.tools.psi//force/com.intellij.openapi.project.Project#com.intellij.psi.codeStyle.CodeStyleSettings/PointingToDeclaration/psi/io.spine.tools.psi/force.html
+$dokka.location:io.spine.tools.psi//get/com.intellij.psi.codeStyle.CodeStyleSettings#/PointingToDeclaration/psi/io.spine.tools.psi/get.html
+$dokka.location:io.spine.tools.psi//register/com.intellij.openapi.extensions.ExtensionsArea#com.intellij.openapi.extensions.ExtensionPointName[TypeParam(bounds=[kotlin.Any])]#java.lang.Class[TypeParam(bounds=[kotlin.Any])]/PointingToDeclaration/psi/io.spine.tools.psi/register.html
+$dokka.location:io.spine.tools.psi//register/com.intellij.openapi.extensions.ExtensionsArea#com.intellij.openapi.extensions.ExtensionPointName[TypeParam(bounds=[kotlin.Any])]/PointingToDeclaration/psi/io.spine.tools.psi/register.html
+$dokka.location:io.spine.tools.psi//registerPoint/com.intellij.mock.MockComponentManager#com.intellij.openapi.extensions.ProjectExtensionPointName[TypeParam(bounds=[kotlin.Any])]/PointingToDeclaration/psi/io.spine.tools.psi/register-point.html
+$dokka.location:io.spine.tools.psi//registerServiceImpl/com.intellij.mock.MockComponentManager#java.lang.Class[TypeParam(bounds=[kotlin.Any])]/PointingToDeclaration/psi/io.spine.tools.psi/register-service-impl.html
+$dokka.location:io.spine.tools.psi//registerServiceImpl/com.intellij.mock.MockComponentManager#kotlin.reflect.KClass[TypeParam(bounds=[kotlin.Any])]/PointingToDeclaration/psi/io.spine.tools.psi/register-service-impl.html
+$dokka.location:io.spine.tools.psi//replaceServiceImpl/com.intellij.mock.MockComponentManager#java.lang.Class[TypeParam(bounds=[kotlin.Any])]/PointingToDeclaration/psi/io.spine.tools.psi/replace-service-impl.html
+$dokka.location:io.spine.tools.psi//replaceServiceImpl/com.intellij.mock.MockComponentManager#kotlin.reflect.KClass[TypeParam(bounds=[kotlin.Any])]/PointingToDeclaration/psi/io.spine.tools.psi/replace-service-impl.html
+$dokka.location:io.spine.tools.psi//service/com.intellij.openapi.components.ComponentManager#/PointingToDeclaration/psi/io.spine.tools.psi/service.html
+$dokka.location:io.spine.tools.psi//virtualFile/com.intellij.psi.PsiElement#/PointingToDeclaration/psi/io.spine.tools.psi/virtual-file.html
+$dokka.location:io.spine.tools.psi/AbstractFileSystem///PointingToDeclaration/psi/io.spine.tools.psi/-abstract-file-system/index.html
+$dokka.location:io.spine.tools.psi/AbstractFileSystem/AbstractFileSystem/#com.intellij.openapi.project.Project#kotlin.String/PointingToDeclaration/psi/io.spine.tools.psi/-abstract-file-system/-abstract-file-system.html
+$dokka.location:io.spine.tools.psi/AbstractFileSystem/load/#java.io.File/PointingToDeclaration/psi/io.spine.tools.psi/-abstract-file-system/load.html
+$dokka.location:io.spine.tools.psi/AbstractFileSystem/load/#java.nio.file.Path/PointingToDeclaration/psi/io.spine.tools.psi/-abstract-file-system/load.html
+$dokka.location:io.spine.tools.psi/AbstractFileSystem/project/#/PointingToDeclaration/psi/io.spine.tools.psi/-abstract-file-system/project.html
+$dokka.location:io.spine.tools.psi/AbstractFileSystem/suffix/#/PointingToDeclaration/psi/io.spine.tools.psi/-abstract-file-system/suffix.html
+$dokka.location:io.spine.tools.psi/IdeaStandaloneExecution///PointingToDeclaration/psi/io.spine.tools.psi/-idea-standalone-execution/index.html
+$dokka.location:io.spine.tools.psi/IdeaStandaloneExecution/setUp/#/PointingToDeclaration/psi/io.spine.tools.psi/-idea-standalone-execution/set-up.html
+io.spine.tools.psi
