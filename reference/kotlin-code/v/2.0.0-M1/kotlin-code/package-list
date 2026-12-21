@@ -1,0 +1,6 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.kotlin////PointingToDeclaration/kotlin-code/io.spine.tools.kotlin/index.html
+$dokka.location:io.spine.tools.kotlin//defaultPackages/#/PointingToDeclaration/kotlin-code/io.spine.tools.kotlin/default-packages.html
+$dokka.location:io.spine.tools.kotlin//reference/kotlin.reflect.KClass[TypeParam(bounds=[kotlin.Any])]#/PointingToDeclaration/kotlin-code/io.spine.tools.kotlin/reference.html
+io.spine.tools.kotlin
