@@ -1,0 +1,17 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.gradle.lib////PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/index.html
+$dokka.location:io.spine.tools.gradle.lib//spineExtension/org.gradle.api.Project#/PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/spine-extension.html
+$dokka.location:io.spine.tools.gradle.lib/ConvertableExtension///PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-convertable-extension/index.html
+$dokka.location:io.spine.tools.gradle.lib/ConvertableExtension/toProto/#/PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-convertable-extension/to-proto.html
+$dokka.location:io.spine.tools.gradle.lib/LibraryCompilationSettings.Companion///PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-compilation-settings/-companion/index.html
+$dokka.location:io.spine.tools.gradle.lib/LibraryCompilationSettings.Companion/EXTENSION_NAME/#/PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-compilation-settings/-companion/-e-x-t-e-n-s-i-o-n_-n-a-m-e.html
+$dokka.location:io.spine.tools.gradle.lib/LibraryCompilationSettings///PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-compilation-settings/index.html
+$dokka.location:io.spine.tools.gradle.lib/LibraryPlugin///PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-plugin/index.html
+$dokka.location:io.spine.tools.gradle.lib/LibraryPlugin/LibraryPlugin/#io.spine.tools.gradle.DslSpec[TypeParam(bounds=[kotlin.Any])]?/PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-plugin/-library-plugin.html
+$dokka.location:io.spine.tools.gradle.lib/LibraryPlugin/apply/#org.gradle.api.Project/PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-plugin/apply.html
+$dokka.location:io.spine.tools.gradle.lib/LibraryPlugin/dslParent/#/PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-plugin/dsl-parent.html
+$dokka.location:io.spine.tools.gradle.lib/LibrarySettingsPlugin///PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-settings-plugin/index.html
+$dokka.location:io.spine.tools.gradle.lib/LibrarySettingsPlugin/LibrarySettingsPlugin/#io.spine.tools.gradle.DslSpec[TypeParam(bounds=[kotlin.Any])]?/PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-settings-plugin/-library-settings-plugin.html
+$dokka.location:io.spine.tools.gradle.lib/LibrarySettingsPlugin/apply/#org.gradle.api.initialization.Settings/PointingToDeclaration/gradle-plugin-api/io.spine.tools.gradle.lib/-library-settings-plugin/apply.html
+io.spine.tools.gradle.lib
