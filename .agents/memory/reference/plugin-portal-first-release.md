@@ -42,5 +42,9 @@ which `config` distributes, decrypted with the passphrase kept in the
 organization secret `GRADLE_PORTAL_CREDENTIALS_KEY`. Without them the task fails
 with "Missing publishing keys".
 
-The Portal rejects a second upload of a version. The owner can delete a version
-from the page of the plugin within 7 days of its publication.
+The Portal rejects a second upload of a version, and the validation reports
+that too: for `io.spine.root` at `2.0.0-M1` it answered "Plugin: 'io.spine.root',
+version: '2.0.0-M1' exists already" (2026-12-21). A repeated run of a version
+therefore has to disable `publishPlugins` for the plugins the Portal already has.
+The owner can delete a version from the page of the plugin within 7 days of its
+publication.

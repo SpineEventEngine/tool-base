@@ -43,7 +43,7 @@ Packages and the Gradle Plugin Portal, and is attested. `master` keeps the versi
       of `checkVersionIncrement` accept an unchanged `2.0.0-M1`. The next
       `./config/pull` removes it.
 - [x] Add `checkPluginTags` to `module.gradle.kts`, required by `check`.
-- [ ] Owner: remove `2.0.0-M1` of the 22 publications from Artifact Registry
+- [x] Owner: remove `2.0.0-M1` of the 22 publications from Artifact Registry
       (`releases`) and from GitHub Packages, before the CI of the pull request runs.
 - [x] Owner: `publishPlugins --validate-only` for the two fixed modules, with
       the Portal credentials.
@@ -70,3 +70,12 @@ Packages and the Gradle Plugin Portal, and is attested. `master` keeps the versi
   put back, so the validation covers tags. Nothing was uploaded: the Portal still
   has no version of the three plugins. An earlier run in a checkout at
   `2.0.0-SNAPSHOT.460` passed with the task disabled, and proved nothing.
+- 2026-12-21 — the owner's probe of `:gradle-root-plugin:publishPlugins
+  --validate-only`, with the skip for `2.0.0-M1` taken out for the run: the Portal
+  answers "Plugin: 'io.spine.root', version: '2.0.0-M1' exists already". The skip is
+  needed: without it, the `Publish` run would fail at this task.
+- 2026-12-21 — the owner removed `2.0.0-M1` from both Maven repositories. Confirmed:
+  none of the 22 publications has the version in Artifact Registry or in GitHub
+  Packages. Until the `Publish` run, the version resolves from neither. The
+  `Check version increment` job of the pull request, run anew, passes: the three
+  required checks are green on `9960836e`.
