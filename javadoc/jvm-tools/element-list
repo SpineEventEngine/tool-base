@@ -1,0 +1,13 @@
+$dokka.format:javadoc-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.jvm.jar/KManifest.Companion///PointingToDeclaration/io/spine/tools/jvm/jar/KManifest.Companion.html
+$dokka.location:io.spine.tools.jvm.resource/Resource.Companion///PointingToDeclaration/io/spine/tools/jvm/resource/Resource.Companion.html
+$dokka.location:io.spine.tools.jvm.resource/ResourceDirectory.Companion///PointingToDeclaration/io/spine/tools/jvm/resource/ResourceDirectory.Companion.html
+$dokka.location:io.spine.tools.meta/ArtifactMeta.Companion///PointingToDeclaration/io/spine/tools/meta/ArtifactMeta.Companion.html
+$dokka.location:io.spine.tools.meta/MavenArtifact.Companion///PointingToDeclaration/io/spine/tools/meta/MavenArtifact.Companion.html
+$dokka.location:io.spine.tools.version/Version.Companion///PointingToDeclaration/io/spine/tools/version/Version.Companion.html
+io.spine.tools.io
+io.spine.tools.jvm.jar
+io.spine.tools.jvm.resource
+io.spine.tools.meta
+io.spine.tools.version
