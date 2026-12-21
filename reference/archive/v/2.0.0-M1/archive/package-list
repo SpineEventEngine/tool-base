@@ -1,0 +1,4 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.archive////PointingToDeclaration/archive/io.spine.tools.archive.html
+io.spine.tools.archive
