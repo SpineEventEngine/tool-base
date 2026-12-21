@@ -44,7 +44,6 @@ gradlePlugin {
     vcsUrl.set("https://github.com/SpineEventEngine/tool-base.git")
     plugins {
         val pluginTags = listOf(
-            "gradle",
             "kotlin",
             "java",
             "jvm"

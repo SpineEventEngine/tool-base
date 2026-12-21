@@ -100,10 +100,36 @@ class IncrementGuard : Plugin<Project> {
          * The [VersionComparator] decides, except when the version
          * [leaves the snapshot line][leavesSnapshotLine] of its release: `2.0.0-M1`
          * increments `2.0.0-SNAPSHOT.478`.
+         *
+         * A version that [repeats a failed publication][repeatsFailedPublication]
+         * passes too, though it increments nothing.
          */
         internal fun isIncrement(version: String, baseVersion: String): Boolean =
-            leavesSnapshotLine(version, baseVersion) ||
+            repeatsFailedPublication(version, baseVersion) ||
+                    leavesSnapshotLine(version, baseVersion) ||
                     VersionComparator.compare(version, baseVersion) > 0
+
+        /**
+         * Tells whether a pull request keeps the [version][REPUBLISHED_VERSION] of
+         * the base branch that is being published anew.
+         *
+         * A temporary measure of the `tool-base` repository, which `config` does not
+         * have: the next `./config/pull` removes it. The first publication of the version
+         * reached the Maven repositories, but only some of its plugins reached the Gradle
+         * Plugin Portal, and nothing was attested. The version is removed from the Maven
+         * repositories, and the pull request fixing the cause publishes it again, so
+         * it cannot increment the version.
+         *
+         * [CheckVersionIncrement] still requires the version to be absent from
+         * the Maven repository.
+         */
+        internal fun repeatsFailedPublication(version: String, baseVersion: String): Boolean =
+            version == REPUBLISHED_VERSION && baseVersion == REPUBLISHED_VERSION
+
+        /**
+         * The version being published anew, see [repeatsFailedPublication].
+         */
+        private const val REPUBLISHED_VERSION = "2.0.0-M1"
 
         /**
          * Tells whether the [version] is a numbered milestone or release candidate of

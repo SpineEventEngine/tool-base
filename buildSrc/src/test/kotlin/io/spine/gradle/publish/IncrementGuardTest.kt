@@ -160,6 +160,11 @@ class IncrementGuardTest {
         fun `if it is a snapshot returning to the line after a milestone`() {
             isIncrement("2.0.0-SNAPSHOT.479", "2.0.0-M1") shouldBe true
         }
+
+        @Test
+        fun `if it keeps the version that is published anew`() {
+            isIncrement("2.0.0-M1", "2.0.0-M1") shouldBe true
+        }
     }
 
     @Nested inner class
@@ -168,6 +173,7 @@ class IncrementGuardTest {
         @Test
         fun `if it equals or precedes the base`() {
             isIncrement("2.0.0-SNAPSHOT.478", "2.0.0-SNAPSHOT.478") shouldBe false
+            isIncrement("2.0.0-M2", "2.0.0-M2") shouldBe false
             isIncrement("2.0.0-SNAPSHOT.477", "2.0.0-SNAPSHOT.478") shouldBe false
             isIncrement("2.0.0-M1", "2.0.0-M2") shouldBe false
             isIncrement("2.0.0-M2", "2.0.0-RC1") shouldBe false

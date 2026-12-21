@@ -37,10 +37,16 @@ publishing.publications.withType<MavenPublication>().all {
     version = versionToPublish
 }
 
+// The Gradle Plugin Portal already has the plugins of this module at `2.0.0-M1`.
+// The first run that published the version uploaded them, and then failed for the other
+// plugin modules. The version is published anew, and the Portal rejects a second upload
+// of a version, so this module skips it. Remove this once the version moves on.
+val alreadyAtPortal = versionToPublish == "2.0.0-M1"
+
 // Do not publish to Gradle Plugin Portal snapshot versions.
 // It is prohibited by their policy: https://plugins.gradle.org/docs/publish-plugin
 val publishPlugins = tasks.getByName("publishPlugins") {
-    enabled = !versionToPublish.isSnapshot()
+    enabled = !versionToPublish.isSnapshot() && !alreadyAtPortal
 }
 
 tasks.getByName("publish") {

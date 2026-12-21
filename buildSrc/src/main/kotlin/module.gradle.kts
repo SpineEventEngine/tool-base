@@ -33,6 +33,7 @@ import io.spine.gradle.javadoc.JavadocConfig
 import io.spine.gradle.kotlin.setFreeCompilerArgs
 import io.spine.gradle.publish.IncrementGuard
 import io.spine.gradle.report.license.LicenseReporter
+import org.gradle.plugin.devel.GradlePluginDevelopmentExtension
 
 plugins {
     `java-library`
@@ -67,6 +68,7 @@ project.run {
 
     configureApiDocs()
     configureTaskDependencies()
+    checkPluginTags()
 
     tasks.clean.configure {
         delete(generatedDir)
@@ -191,3 +193,44 @@ fun Module.applyGeneratedDirectories(generatedDir: String) {
     }
 }
 
+/**
+ * Makes `check` fail if a Gradle plugin of this module declares a tag which
+ * the Gradle Plugin Portal rejects.
+ *
+ * The Portal checks the tags only when a version is uploaded, and the plugin modules
+ * skip the upload of a snapshot. So a rejected tag would show itself only in the first
+ * milestone or release, after the version has reached the Maven repositories, as it did
+ * for `2.0.0-M1`. The response of the Portal named the tags it forbids.
+ *
+ * Does nothing for a module that publishes no plugin to the Portal.
+ */
+fun Module.checkPluginTags() {
+    val forbidden = setOf("gradle", "plugin")
+    pluginManager.withPlugin("com.gradle.plugin-publish") {
+        val declarations = the<GradlePluginDevelopmentExtension>().plugins
+        val tags = provider {
+            declarations.associate { it.id to it.tags.get().toSortedSet() }
+        }
+        val checkPluginTags = tasks.register("checkPluginTags") {
+            group = "verification"
+            description = "Verifies that the plugins have no tag the Plugin Portal rejects."
+            inputs.property("tags", tags)
+            doLast {
+                val rejected = tags.get()
+                    .mapValues { (_, declared) -> declared.intersect(forbidden) }
+                    .filterValues { it.isNotEmpty() }
+                if (rejected.isNotEmpty()) {
+                    val found = rejected.entries.joinToString { (id, declared) ->
+                        "`$id`: ${declared.joinToString { "`$it`" }}"
+                    }
+                    throw GradleException(
+                        "The Gradle Plugin Portal rejects the tags" +
+                                " ${forbidden.joinToString { "`$it`" }}, and tells so only when" +
+                                " a version is uploaded. Remove them from the plugins: $found."
+                    )
+                }
+            }
+        }
+        tasks.named("check") { dependsOn(checkPluginTags) }
+    }
+}

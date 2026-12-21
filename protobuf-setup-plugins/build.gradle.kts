@@ -52,7 +52,7 @@ gradlePlugin {
     website.set("https://spine.io/")
     vcsUrl.set("https://github.com/SpineEventEngine/tool-base.git")
     plugins {
-        val commonTags = listOf("protobuf", "gradle")
+        val commonTags = listOf("protobuf")
         create("descriptorSetFilePlugin") {
             id = "io.spine.descriptor-set-file"
             implementationClass = "io.spine.tools.protobuf.gradle.plugin.DescriptorSetFilePlugin"
@@ -64,7 +64,9 @@ gradlePlugin {
             id = "io.spine.generated-sources"
             implementationClass = "io.spine.tools.protobuf.gradle.plugin.GeneratedSourcePlugin"
             displayName = "Generated Source Plugin"
-            description = "Redirects Protobuf compilation to `$projectDir/generated`."
+            // The `$` is escaped: the description names the property, not the directory
+            // of this module on the machine that builds it.
+            description = "Redirects Protobuf compilation to `\$projectDir/generated`."
             tags.set(commonTags + listOf("java", "kotlin", "sources"))
         }
     }
