@@ -1,0 +1,1 @@
+var packageSearchIndex = [{"l":"io.spine.tools.gradle.jvm.plugin","url":"io/spine/tools/gradle/jvm/plugin/package-summary.html"}, {"l":"All packages","url":"index.html"}]
