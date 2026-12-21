@@ -1,0 +1,1 @@
+sourceset_dependencies='{":gradle-root-plugin/main":[]}'
