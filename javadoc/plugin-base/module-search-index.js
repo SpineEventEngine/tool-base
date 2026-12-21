@@ -1,0 +1,1 @@
+var moduleSearchIndex = [{"l":"plugin-base","url":"index.html"}]

@@ -1,0 +1,8 @@
+$dokka.format:javadoc-v1
+$dokka.linkExtension:html
+$dokka.location:io.spine.tools.gradle.task/GradleTask.Builder///PointingToDeclaration/io/spine/tools/gradle/task/GradleTask.Builder.html
+$dokka.location:io.spine.tools.groovy/ConsumerClosure.Action///PointingToDeclaration/io/spine/tools/groovy/ConsumerClosure.Action.html
+io.spine.tools.gradle
+io.spine.tools.gradle.project
+io.spine.tools.gradle.task
+io.spine.tools.groovy
