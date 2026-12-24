@@ -37,6 +37,7 @@ import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
+import org.junit.jupiter.params.provider.NullAndEmptySource
 import org.junit.jupiter.params.provider.ValueSource
 
 @DisplayName("Extensions of `Project` for adding dependencies should")
@@ -152,10 +153,11 @@ internal class ProjectDependenciesSpec {
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
 
-        @Test
-        fun `declared with both its JAR and an artifact with a classifier`() {
+        @ParameterizedTest
+        @NullAndEmptySource
+        fun `declared with both its JAR and an artifact with a classifier`(jarClassifier: String?) {
             val dependency = project.dependencies.create("$MODULE:1.0.0") as ModuleDependency
-            listOf(null, "sources").forEach { classifier ->
+            listOf(jarClassifier, "sources").forEach { classifier ->
                 dependency.artifact {
                     it.name = library.name
                     it.type = "jar"
@@ -297,10 +299,14 @@ internal class ProjectDependenciesSpec {
         }
 
         @ParameterizedTest
-        @ValueSource(strings = ["implementation", "compileOnly"])
-        fun `another capability of its module`(declaredIn: String) {
+        @CsvSource(
+            "implementation, com.example:lib-extras",
+            "compileOnly, com.example:lib-extras",
+            "implementation, org.example:lib"
+        )
+        fun `another capability of its module`(declaredIn: String, capability: String) {
             val dependency = project.dependencies.create("$MODULE:1.0.0") as ModuleDependency
-            dependency.capabilities { it.requireCapability("$MODULE-extras") }
+            dependency.capabilities { it.requireCapability(capability) }
             project.dependencies.add(declaredIn, dependency)
             shouldAddWithOwnVersion()
         }
