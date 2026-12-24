@@ -58,7 +58,7 @@ public fun Project.findDeclaredVersion(module: Module, configuration: String): S
 
 ### `DependencyOptions` and `addDependencies`
 
-`DependencyOptions` is the base class for the options of a plugin that adds libraries. Gradle
+`DependencyOptions` is the base class for the options of a plugin that adds dependencies. Gradle
 implements the property when it creates the options object. An interface would be able to declare
 the property, but not its default value, so each plugin would have to repeat it. The constructor
 has no parameters, so the options classes keep their own.
@@ -105,7 +105,8 @@ addDependencyIfMissing(artifact.copy(version = version), target)
 - Not declarations: platforms, artifacts with a classifier, and requests for a capability other
   than that of the library itself, such as test fixtures.
 - A project of the same build counts as the library in step 1, but never gives a version.
-- Tool configurations, such as `ksp` or `spineCompiler`, are not searched.
+- Tool configurations, such as `ksp` or `spineCompiler`, are not searched unless passed to
+  the function.
 
 ### When to call
 
@@ -124,6 +125,16 @@ final by then.
   The second run finds the library and does nothing.
 - CoreJvm applies Validation inside its `afterEvaluate`. An action registered there still runs,
   after those registered earlier. Checked with a script under Gradle 9.9.4, not with the plugins.
+
+### Limitations
+
+Both were reproduced under Gradle 9.9.4, and are described in the KDoc.
+
+- The lookup makes Gradle finalize the dependencies declared lazily. An `afterEvaluate` block that
+  adds a dependency to a JVM test suite fails if it runs after the lookup. The code already merged
+  in `time` and `core-jvm-compiler` reads the same configurations.
+- A project of the same build does not count as the library if it sets its `group` in its own
+  build script, and is evaluated after the project that depends on it.
 
 ## Plan
 
@@ -180,3 +191,4 @@ final by then.
 - 2026-12-24 — the PR in `core-jvm-compiler` is merged. Its final code is the one compared with
   this plan, so the implementation needs no changes.
 - 2026-12-24 — the user approved committing and opening a PR.
+- 2026-12-24 — addressed the pre-PR review; two limitations are now in the KDoc.

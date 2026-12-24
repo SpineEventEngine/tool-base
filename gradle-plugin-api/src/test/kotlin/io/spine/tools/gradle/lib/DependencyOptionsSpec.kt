@@ -12,7 +12,6 @@
  * and limitations under the License.
  */
 
-
 package io.spine.tools.gradle.lib
 
 import io.kotest.matchers.collections.shouldBeEmpty

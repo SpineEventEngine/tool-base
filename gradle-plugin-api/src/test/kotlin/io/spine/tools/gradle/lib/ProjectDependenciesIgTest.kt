@@ -12,7 +12,6 @@
  * and limitations under the License.
  */
 
-
 package io.spine.tools.gradle.lib
 
 import io.kotest.matchers.collections.shouldBeEmpty
@@ -99,8 +98,8 @@ internal class ProjectDependenciesIgTest {
             dependencies { implementation("com.example:another:1.0.0") }
             """)
         pom.entriesOf(runtime).shouldBeEmpty()
-        pom.entriesOf(MavenArtifact("com.example", "another", "1.0.0")) shouldContainExactly
-                listOf(PomEntry("1.0.0", "runtime"))
+        val another = MavenArtifact.withCoordinates("com.example:another:1.0.0")
+        pom.entriesOf(another) shouldContainExactly listOf(PomEntry("1.0.0", "runtime"))
     }
 
     /**

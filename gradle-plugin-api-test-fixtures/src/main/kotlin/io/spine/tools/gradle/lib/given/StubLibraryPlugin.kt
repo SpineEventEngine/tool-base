@@ -12,7 +12,6 @@
  * and limitations under the License.
  */
 
-
 package io.spine.tools.gradle.lib.given
 
 import io.spine.tools.gradle.DslSpec
@@ -24,16 +23,6 @@ import io.spine.tools.gradle.lib.spineExtension
 import io.spine.tools.meta.MavenArtifact
 import org.gradle.api.Project
 import org.gradle.api.tasks.Nested
-
-/**
- * The artifacts added by [StubLibraryPlugin].
- *
- * They do not exist, so the tests must not resolve them.
- */
-object StubLibrary {
-    val runtime = MavenArtifact("com.example.stub", "stub-runtime", "3.0.0")
-    val testLib = MavenArtifact("com.example.stub", "stub-testlib", "3.0.0")
-}
 
 /**
  * A plugin that adds the [StubLibrary] to a project.
@@ -48,6 +37,16 @@ class StubLibraryPlugin : LibraryPlugin<StubLibraryExtension>(
             addDependencyIfMissing(StubLibrary.testLib, "testImplementation")
         }
     }
+}
+
+/**
+ * The artifacts added by [StubLibraryPlugin].
+ *
+ * They do not exist, so the tests must not resolve them.
+ */
+object StubLibrary {
+    val runtime = MavenArtifact.withCoordinates("com.example.stub:stub-runtime:3.0.0")
+    val testLib = MavenArtifact.withCoordinates("com.example.stub:stub-testlib:3.0.0")
 }
 
 /**
@@ -66,4 +65,7 @@ abstract class StubLibraryExtension : DependencyOptions() {
     }
 }
 
+/**
+ * The options nested in [StubLibraryExtension].
+ */
 abstract class StubNestedOptions : DependencyOptions()

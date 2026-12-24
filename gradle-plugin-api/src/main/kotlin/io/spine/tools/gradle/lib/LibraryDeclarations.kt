@@ -20,15 +20,18 @@ import org.gradle.api.artifacts.ModuleDependency
 import org.gradle.api.attributes.Category
 
 /**
- * Obtains the dependencies on the library which is the given [module], declared in
+ * Obtains the dependencies on the library that is the given [module], declared in
  * this configuration and those it extends.
  *
  * Dependencies with the same group and name that do not bring the library itself are skipped.
+ *
+ * The name is compared first because reading the group of a dependency on a project
+ * of the same build accesses that project.
  */
 internal fun Configuration.declarationsOf(module: Module): Sequence<ModuleDependency> =
     allDependencies.asSequence()
         .filterIsInstance<ModuleDependency>()
-        .filter { it.group == module.group && it.name == module.name }
+        .filter { it.name == module.name && it.group == module.group }
         .filterNot { it.isPlatform() || it.isVariant() }
 
 /**

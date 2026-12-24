@@ -44,8 +44,15 @@ import org.gradle.kotlin.dsl.findByType
  * }
  * ```
  *
+ * ### Limitations
+ *
  * Dependencies declared in an `afterEvaluate` block that runs later than
  * the [action] are not taken into account.
+ *
+ * Looking for the declared dependencies makes Gradle compute those declared lazily, for example,
+ * via a `Provider` or in the `dependencies` block of a JVM test suite. They cannot be changed
+ * after that, so an `afterEvaluate` block that adds a dependency to a test suite fails
+ * if it runs later than the [action].
  *
  * @see addDependencyIfMissing
  */
@@ -71,7 +78,8 @@ public fun Project.addDependencies(options: DependencyOptions, action: Project.(
  *     of a source set, adds the library with the same version constraint, including the strict,
  *     preferred, and rejected versions. Other details of the declaration, such as exclusions,
  *     are not copied. If the versions differ, the source set of the [configuration] takes
- *     precedence, and then the others go in the order of their names.
+ *     precedence, and then the others go in the order of their names. In each source set,
+ *     the compile classpath goes before the runtime one.
  *     A declaration without a version is skipped, because the BOM that provides the version
  *     may be unavailable in the [configuration].
  *
@@ -83,14 +91,16 @@ public fun Project.addDependencies(options: DependencyOptions, action: Project.(
  * ### What is a declaration
  *
  * A declaration is a dependency on the module with the group and the name of the [artifact].
- * A project of the same build counts too, but its version is not used in step 2 because
- * it does not tell which published version to use.
+ * A project of the same build counts too, if its group is already set when this function
+ * is called, for example, by the root project. The version of such a project is not used
+ * in step 2 because it does not tell which published version to use.
  *
  * The following are not declarations of the library:
  *  - A platform, a dependency constraint, or a transitive dependency.
  *  - A dependency on an artifact with a classifier, or on another capability of the module,
  *    such as its test fixtures.
- *  - A dependency in a configuration that serves the build tools, such as `ksp`.
+ *  - A dependency in a configuration that serves the build tools, such as `ksp`,
+ *    unless this function is given that configuration.
  *
  * @param artifact The library to add. Its classifier and extension are not used.
  * @param configuration The name of the configuration to which the library is added.
@@ -139,8 +149,10 @@ public fun Project.addDependencyIfMissing(
  * Call this function when the project is evaluated. Otherwise, it may miss
  * the declarations in the build script.
  *
- * @return the declared version, or `null` if the project does not declare the module or
- *   declares it without a version.
+ * @return the required or strict version of the first declaration that has a version,
+ *   or the preferred one if there is no other. The version may be a range.
+ *   Returns `null` if the project does not declare the module, declares it without a version,
+ *   or declares only a project of the same build.
  * @throws IllegalStateException if the project does not have the [configuration].
  */
 public fun Project.findDeclaredVersion(module: Module, configuration: String): String? =
@@ -212,7 +224,7 @@ private fun Project.createDependency(notation: String): ExternalDependency =
 private fun ExternalDependency.copyVersionConstraint(source: ExternalDependency) {
     val constraint = source.versionConstraint
     version { target ->
-        // `strictly` and `require` reset the other values, so they go first.
+        // `reject` goes last because the other calls clear the rejected versions.
         if (constraint.strictVersion.isNotEmpty()) {
             target.strictly(constraint.strictVersion)
         } else {

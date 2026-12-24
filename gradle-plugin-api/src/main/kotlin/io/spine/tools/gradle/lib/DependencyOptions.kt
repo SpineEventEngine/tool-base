@@ -54,8 +54,8 @@ public abstract class DependencyOptions {
      * If `false`, the plugin adds none of them. The dependencies declared by the project
      * are not affected.
      *
-     * The option concerns only the plugin to which it belongs. Other plugins, including those
-     * applied by this one, have their own options. The dependencies of the build tools,
+     * The option concerns only the plugin to which it belongs. It does not affect other
+     * plugins, including those applied by this one. The dependencies of the build tools,
      * such as the plugins of the Spine Compiler, are added regardless of this option.
      *
      * The default value is `true`.

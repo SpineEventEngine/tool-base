@@ -12,7 +12,6 @@
  * and limitations under the License.
  */
 
-
 package io.spine.tools.gradle.lib
 
 import io.kotest.assertions.throwables.shouldThrow
@@ -341,8 +340,8 @@ internal class ProjectDependenciesSpec {
             val error = shouldThrow<IllegalStateException> {
                 plain.addDependencyIfMissing(library, "implementation")
             }
-            error.message!! shouldContain "`implementation`"
-            error.message!! shouldContain "`${plain.path}`"
+            error.message shouldContain "`implementation`"
+            error.message shouldContain "`${plain.path}`"
         }
 
         @Test
@@ -351,7 +350,7 @@ internal class ProjectDependenciesSpec {
             val error = shouldThrow<IllegalStateException> {
                 plain.addDependencyIfMissing(library, "custom", availableIn = "api")
             }
-            error.message!! shouldContain "`api`"
+            error.message shouldContain "`api`"
             plain.configurations.getByName("custom").dependencies.shouldBeEmpty()
         }
 
@@ -405,7 +404,7 @@ internal class ProjectDependenciesSpec {
             .also { it.group = library.group }
 
     /**
-     * Obtains Maven coordinates of the dependencies declared directly in
+     * Obtains the Maven coordinates of the dependencies declared directly in
      * the given [configurations].
      */
     private fun dependenciesOf(vararg configurations: String): List<String> =
