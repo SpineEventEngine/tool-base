@@ -37,6 +37,10 @@ gradlePlugin {
             id = "io.spine.test.another-stub"
             implementationClass = "$packageName.AnotherStubPlugin"
         }
+        create("stubLibraryPlugin") {
+            id = "io.spine.test.stub-library"
+            implementationClass = "$packageName.StubLibraryPlugin"
+        }
         create("stubSettingPlugin") {
             id = "io.spine.test.settings"
             implementationClass = "$packageName.StubSettingsPlugin"
