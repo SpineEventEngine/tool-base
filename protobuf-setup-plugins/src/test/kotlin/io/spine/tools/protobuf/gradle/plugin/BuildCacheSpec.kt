@@ -14,6 +14,7 @@
 
 package io.spine.tools.protobuf.gradle.plugin
 
+import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.spine.code.proto.DescriptorSetReferenceFile
@@ -23,6 +24,7 @@ import io.spine.tools.gradle.testing.runGradleBuild
 import io.spine.tools.gradle.testing.under
 import io.spine.tools.protobuf.gradle.ProtobufTaskName
 import java.io.File
+import java.util.zip.ZipFile
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.TaskOutcome.FROM_CACHE
 import org.gradle.testkit.runner.TaskOutcome.SUCCESS
@@ -57,6 +59,8 @@ internal class BuildCacheSpec : ProtobufPluginTest() {
         get() = File(projectDir, "build/descriptors/main")
     private val descRef: File
         get() = File(descriptorsDir, DescriptorSetReferenceFile.NAME)
+    private val resourcesDir: File
+        get() = File(projectDir, "build/resources/main")
     private val expectedDescriptorName: String
         get() = descriptorName()
 
@@ -64,6 +68,9 @@ internal class BuildCacheSpec : ProtobufPluginTest() {
         group: String = this.group,
         version: String = this.version
     ): String = "${group}_${projectDir.name}_${version}.desc"
+
+    private fun jarFile(version: String): File =
+        File(projectDir, "build/libs/${projectDir.name}-$version.jar")
 
     @Test
     fun `restore generated code and the reference file from the cache after 'clean'`() {
@@ -162,6 +169,81 @@ internal class BuildCacheSpec : ProtobufPluginTest() {
         File(projectDir, "build/resources/main/$newDescriptorName").exists() shouldBe true
     }
 
+    @Test
+    fun `package only the current descriptor set after a version change without 'clean'`() {
+        setupProject()
+        assertCodegenComplete(build())
+
+        val newVersion = "1.0.1"
+        bumpVersionTo(newVersion)
+        val result = build()
+
+        result.task(generateProto.path())?.outcome shouldBe SUCCESS
+        // Make sure the leftover is there, so that the assertions below are not vacuous.
+        File(descriptorsDir, expectedDescriptorName).exists() shouldBe true
+        assertPackagedDescriptors(newVersion, descriptorName(version = newVersion))
+    }
+
+    @Test
+    fun `package only the current descriptor set restored from the cache without 'clean'`() {
+        setupProject()
+
+        // Seed the build cache at the new version.
+        val newVersion = "1.0.1"
+        bumpVersionTo(newVersion)
+        build(buildCacheArg)
+        runGradleBuild(projectDir, listOf("clean", buildCacheArg))
+
+        // Build at the old version, and return to the new one without `clean`.
+        changeVersion(from = newVersion, to = version)
+        assertCodegenComplete(build(buildCacheArg))
+        bumpVersionTo(newVersion)
+        val result = build(buildCacheArg)
+
+        result.task(generateProto.path())?.outcome shouldBe FROM_CACHE
+        // Make sure the leftover is there, so that the assertions below are not vacuous.
+        File(descriptorsDir, expectedDescriptorName).exists() shouldBe true
+        assertPackagedDescriptors(newVersion, descriptorName(version = newVersion))
+    }
+
+    @Test
+    fun `package only the current descriptor set with the configuration cache enabled`() {
+        setupProject()
+        assertCodegenComplete(build())
+        val newVersion = "1.0.1"
+        bumpVersionTo(newVersion)
+        val newDescriptorName = descriptorName(version = newVersion)
+        val configurationCacheArg = "--configuration-cache"
+
+        val stored = build(configurationCacheArg)
+        stored.output shouldContain "Configuration cache entry stored"
+        assertPackagedDescriptors(newVersion, newDescriptorName)
+
+        // Make sure the leftover is there, so that the assertions below are not vacuous.
+        File(descriptorsDir, expectedDescriptorName).exists() shouldBe true
+
+        // Make the packaging run again with the filter loaded from the cache entry.
+        resourcesDir.deleteRecursively() shouldBe true
+        jarFile(newVersion).delete() shouldBe true
+
+        val reused = build(configurationCacheArg)
+        reused.output shouldContain "Configuration cache entry reused"
+        assertPackagedDescriptors(newVersion, newDescriptorName)
+    }
+
+    @Test
+    fun `package a descriptor set file from the resources of the user`() {
+        setupProject()
+        val userDescriptor = "custom.desc"
+        val userResource = File(projectDir, "src/main/resources/$userDescriptor")
+        userResource.parentFile.mkdirs()
+        userResource.writeText("A resource of the user.")
+
+        assertCodegenComplete(build())
+
+        assertPackagedDescriptors(version, expectedDescriptorName, userDescriptor)
+    }
+
     private fun build(vararg options: String): BuildResult =
         runGradleBuild(projectDir, listOf("build") + options)
 
@@ -169,7 +251,11 @@ internal class BuildCacheSpec : ProtobufPluginTest() {
      * Bumps the project version in the build file, leaving the rest of the project intact.
      */
     private fun bumpVersionTo(newVersion: String) {
-        replaceInBuildFile("version = \"$version\"", "version = \"$newVersion\"")
+        changeVersion(from = version, to = newVersion)
+    }
+
+    private fun changeVersion(from: String, to: String) {
+        replaceInBuildFile("version = \"$from\"", "version = \"$to\"")
     }
 
     /**
@@ -195,6 +281,22 @@ internal class BuildCacheSpec : ProtobufPluginTest() {
         descRef.readText().trim() shouldBe expectedDescriptorName
         File(descriptorsDir, expectedDescriptorName).exists() shouldBe true
     }
+
+    /**
+     * Asserts that both the processed resources and the JAR of the given project [version]
+     * contain the descriptor set files with the [expected] names, and no others.
+     */
+    private fun assertPackagedDescriptors(version: String, vararg expected: String) {
+        val resources = resourcesDir.walk().filter { it.isFile }.map { it.name }.toList()
+        resources.descriptors() shouldContainExactlyInAnyOrder expected.toList()
+
+        val jarEntries = ZipFile(jarFile(version)).use { jar ->
+            jar.entries().asSequence().map { it.name }.toList()
+        }
+        jarEntries.descriptors() shouldContainExactlyInAnyOrder expected.toList()
+    }
+
+    private fun List<String>.descriptors(): List<String> = filter { it.endsWith(".desc") }
 
     /**
      * Creates a test project applying both plugins of this module.

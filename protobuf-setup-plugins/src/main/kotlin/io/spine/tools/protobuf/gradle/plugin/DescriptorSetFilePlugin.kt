@@ -19,6 +19,7 @@ import io.spine.code.proto.DescriptorSetReferenceFile
 import io.spine.tools.code.SourceSetName
 import io.spine.tools.protobuf.gradle.descriptorSetFile
 import java.io.File
+import org.gradle.api.file.SourceDirectorySet
 
 /**
  * A Gradle project plugin that configures Protobuf generation tasks to produce
@@ -68,6 +69,7 @@ public class DescriptorSetFilePlugin : ProtobufSetupPlugin() {
         // the task: this function runs in the configuration action of `GenerateProtoTask`,
         // where Gradle forbids configuring other tasks lazily.
         sourceSet.resources.srcDir(project.files(descriptorsDir).builtBy(task))
+        sourceSet.resources.excludeStaleDescriptorSets(descriptorSetFile)
 
         // Create a `desc.ref` file pointing to the descriptor file name once the task finishes.
         task.doLast {
@@ -75,6 +77,31 @@ public class DescriptorSetFilePlugin : ProtobufSetupPlugin() {
         }
         task.declareReferenceFileOutput(descriptorsDir)
         task.declareDescriptorSetNameInput(descriptorSetFile)
+    }
+}
+
+/**
+ * Excludes descriptor set files left by the builds under other Maven coordinates.
+ *
+ * The descriptor set file name embeds the project version (see [descriptorSetFile]).
+ * After a version bump without `clean`, the previous file stays in the directory next to
+ * the [current] one. It must not be packed into the resources of the source set.
+ *
+ * The leftovers are filtered out rather than deleted by the task, because the actions of
+ * the task do not run when its outputs are restored from the build cache.
+ *
+ * Files outside the directory of the [current] file are not affected.
+ * The filter captures only plain values to be compatible with the configuration cache.
+ */
+private fun SourceDirectorySet.excludeStaleDescriptorSets(current: File) {
+    val descriptorsDir = current.parentFile
+    val currentName = current.name
+    val extension = current.extension
+    exclude {
+        val file = it.file
+        file.parentFile == descriptorsDir
+                && file.extension == extension
+                && file.name != currentName
     }
 }
 
