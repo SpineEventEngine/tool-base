@@ -102,8 +102,8 @@ addDependencyIfMissing(artifact.copy(version = version), target)
 
 ### What is a declaration
 
-- Not declarations: platforms, artifacts with a classifier, and requests for a capability other
-  than that of the library itself, such as test fixtures.
+- Not declarations: platforms, dependencies only on artifacts with classifiers, and those only on
+  capabilities other than that of the library itself, such as test fixtures.
 - A project of the same build counts as the library in step 1, but never gives a version.
 - Tool configurations, such as `ksp` or `spineCompiler`, are not searched unless passed to
   the function.

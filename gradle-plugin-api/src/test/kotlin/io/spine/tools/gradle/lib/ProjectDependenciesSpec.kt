@@ -142,6 +142,30 @@ internal class ProjectDependenciesSpec {
             project.addDependencyIfMissing(library, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
+
+        @Test
+        fun `declared with its own capability and another one`() {
+            val dependency = project.dependencies.create("$MODULE:1.0.0") as ModuleDependency
+            dependency.capabilities { it.requireCapabilities(MODULE, "$MODULE-extras") }
+            project.dependencies.add("implementation", dependency)
+            project.addDependencyIfMissing(library, "implementation")
+            dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
+        }
+
+        @Test
+        fun `declared with both its JAR and an artifact with a classifier`() {
+            val dependency = project.dependencies.create("$MODULE:1.0.0") as ModuleDependency
+            listOf(null, "sources").forEach { classifier ->
+                dependency.artifact {
+                    it.name = library.name
+                    it.type = "jar"
+                    it.classifier = classifier
+                }
+            }
+            project.dependencies.add("implementation", dependency)
+            project.addDependencyIfMissing(library, "implementation")
+            dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
+        }
     }
 
     @Nested inner class

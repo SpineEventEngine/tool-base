@@ -97,8 +97,8 @@ public fun Project.addDependencies(options: DependencyOptions, action: Project.(
  *
  * The following are not declarations of the library:
  *  - A platform, a dependency constraint, or a transitive dependency.
- *  - A dependency on an artifact with a classifier, or on another capability of the module,
- *    such as its test fixtures.
+ *  - A dependency only on artifacts with classifiers, or only on other capabilities of
+ *    the module, such as its test fixtures.
  *  - A dependency in a configuration that serves the build tools, such as `ksp`,
  *    unless this function is given that configuration.
  *

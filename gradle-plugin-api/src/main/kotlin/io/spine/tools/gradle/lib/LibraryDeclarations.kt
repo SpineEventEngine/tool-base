@@ -43,9 +43,15 @@ private fun ModuleDependency.isPlatform(): Boolean {
 }
 
 /**
- * Tells if this dependency is on an artifact with a classifier or on another capability of
+ * Tells if this dependency is only on artifacts with classifiers or on other capabilities of
  * the module, such as its test fixtures, rather than on the library itself.
+ *
+ * A dependency that does not list artifacts or capabilities is on the library.
  */
-private fun ModuleDependency.isVariant(): Boolean =
-    artifacts.any { !it.classifier.isNullOrEmpty() } ||
-            requestedCapabilities.any { it.group != group || it.name != name }
+private fun ModuleDependency.isVariant(): Boolean {
+    val onlyClassifiers = artifacts.isNotEmpty() &&
+            artifacts.none { it.classifier.isNullOrEmpty() }
+    val onlyOtherCapabilities = requestedCapabilities.isNotEmpty() &&
+            requestedCapabilities.none { it.group == group && it.name == name }
+    return onlyClassifiers || onlyOtherCapabilities
+}
