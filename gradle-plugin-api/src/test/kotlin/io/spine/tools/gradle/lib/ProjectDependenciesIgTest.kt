@@ -29,7 +29,7 @@ import org.w3c.dom.Element
 
 /**
  * Runs real builds with [StubLibraryPlugin][io.spine.tools.gradle.lib.given.StubLibraryPlugin],
- * and checks the entries for its library in the POM files they generate.
+ * and checks the entries for the dependencies it adds in the generated POM files.
  *
  * The builds do not resolve dependencies, so the declared artifacts may not exist.
  */
@@ -77,7 +77,7 @@ internal class ProjectDependenciesIgTest {
     }
 
     @Test
-    fun `leave the version to a BOM, if the library is declared without a version`() {
+    fun `leave the version to a BOM, if the dependency is declared without a version`() {
         val pom = generatePom("""
             dependencies {
                 implementation(platform("com.example:bom:1.0.0"))

@@ -8,7 +8,7 @@ started: 2026-12-24
 
 ## Goal
 
-Give Spine Gradle plugins one function in `gradle-plugin-api` that adds a library to a project
+Give Spine Gradle plugins one function in `gradle-plugin-api` that adds a dependency to a project
 while respecting the version the project declares. It replaces three separate copies of the logic.
 Also give them a common `addDependencies` option, so that the opt-out has the same syntax
 and behavior.
@@ -35,7 +35,7 @@ and behavior.
 ## Proposed API
 
 New files `DependencyOptions.kt` and `ProjectDependencies.kt` in the package
-`io.spine.tools.gradle.lib`, with the internal `LibraryDeclarations.kt`:
+`io.spine.tools.gradle.lib`, with the internal `DependencyDeclarations.kt`:
 
 ```kotlin
 public abstract class DependencyOptions {
@@ -81,12 +81,12 @@ the Spine Compiler. The KDoc must say so, and that declared dependencies are not
 
 ### `addDependencyIfMissing`
 
-1. Does nothing if `configuration` or `availableIn` has or inherits a declaration of the library.
-   The declaration may have no version, so that a BOM provides it.
-2. Otherwise, adds the library with the version constraint of the first versioned declaration
+1. Does nothing if `configuration` or `availableIn` has or inherits a declaration of
+   the dependency. The declaration may have no version, so that a BOM provides it.
+2. Otherwise, adds the dependency with the version constraint of the first versioned declaration
    found on the classpaths of the source sets. The source set of `configuration` goes first,
    then the others by name. All of `strictly`, `require`, `prefer`, and `reject` are kept.
-3. Otherwise, adds the library with `artifact.version`.
+3. Otherwise, adds the dependency with `artifact.version`.
 
 Fails with a message naming the configuration and the project if a configuration is missing.
 
@@ -103,8 +103,8 @@ addDependencyIfMissing(artifact.copy(version = version), target)
 ### What is a declaration
 
 - Not declarations: platforms, dependencies only on artifacts with classifiers, and those only on
-  capabilities other than that of the library itself, such as test fixtures.
-- A project of the same build counts as the library in step 1, but never gives a version.
+  capabilities other than that of the module itself, such as test fixtures.
+- A project of the same build counts as a declaration in step 1, but never gives a version.
 - Tool configurations, such as `ksp` or `spineCompiler`, are not searched unless passed to
   the function.
 
@@ -122,7 +122,7 @@ final by then.
 - CoreJvm applies Validation and Time, and each of the three adds different modules. If two plugins
   add the same module, the first one to run wins: Gradle does not tell who declared a dependency.
 - `CoreJvmPlugin` runs `TimeGradlePlugin().apply(project)` directly, so Time may be applied twice.
-  The second run finds the library and does nothing.
+  The second run finds the dependency and does nothing.
 - CoreJvm applies Validation inside its `afterEvaluate`. An action registered there still runs,
   after those registered earlier. Checked with a script under Gradle 9.9.4, not with the plugins.
 
@@ -133,7 +133,7 @@ Both were reproduced under Gradle 9.9.4, and are described in the KDoc.
 - The lookup makes Gradle finalize the dependencies declared lazily. An `afterEvaluate` block that
   adds a dependency to a JVM test suite fails if it runs after the lookup. The code already merged
   in `time` and `core-jvm-compiler` reads the same configurations.
-- A project of the same build does not count as the library if it sets its `group` in its own
+- A project of the same build does not count as a declaration if it sets its `group` in its own
   build script, and is evaluated after the project that depends on it.
 
 ## Plan
@@ -192,3 +192,5 @@ Both were reproduced under Gradle 9.9.4, and are described in the KDoc.
   this plan, so the implementation needs no changes.
 - 2026-12-24 — the user approved committing and opening a PR.
 - 2026-12-24 — addressed the pre-PR review; two limitations are now in the KDoc.
+- 2026-12-25 — replaced "library" with "dependency", "module", or "artifact" at the request of
+  the user. "Library" now means only the product to which a plugin belongs.

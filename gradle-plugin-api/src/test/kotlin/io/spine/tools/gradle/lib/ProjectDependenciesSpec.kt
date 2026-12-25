@@ -52,26 +52,26 @@ internal class ProjectDependenciesSpec {
     }
 
     @Test
-    fun `add the library with its own version, if it is not declared`() {
+    fun `add an undeclared dependency with the version of the artifact`() {
         declare("implementation", "com.example:another:1.0.0")
         declare("implementation", "org.example:lib:1.0.0")
-        project.addDependencyIfMissing(library, "implementation")
+        project.addDependencyIfMissing(artifact, "implementation")
         dependenciesOf("implementation") shouldContain "$MODULE:$OWN"
     }
 
     @Test
-    fun `add the library once`() {
+    fun `add the dependency once`() {
         repeat(2) {
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
         }
         dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:$OWN")
     }
 
     @Test
-    fun `add the library from an action nested in 'afterEvaluate'`() {
+    fun `add the dependency from an action nested in 'afterEvaluate'`() {
         project.afterEvaluate {
             it.afterEvaluate { evaluated ->
-                evaluated.addDependencyIfMissing(library, "implementation")
+                evaluated.addDependencyIfMissing(artifact, "implementation")
             }
         }
         declare("compileOnly", "$MODULE:1.0.0")
@@ -83,25 +83,25 @@ internal class ProjectDependenciesSpec {
     fun `work without source sets`() {
         val plain = ProjectBuilder.builder().build()
         plain.configurations.create("custom")
-        plain.addDependencyIfMissing(library, "custom")
-        plain.findDeclaredVersion(library.module, "custom") shouldBe OWN
+        plain.addDependencyIfMissing(artifact, "custom")
+        plain.findDeclaredVersion(artifact.module, "custom") shouldBe OWN
     }
 
     @Nested inner class
-    `not add the library` {
+    `not add the dependency` {
 
         @ParameterizedTest
         @ValueSource(strings = ["implementation", "api"])
         fun `declared in the target configuration or in the one it extends`(declaredIn: String) {
             declare(declaredIn, "$MODULE:1.0.0")
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation", "api") shouldContainExactly listOf("$MODULE:1.0.0")
         }
 
         @Test
         fun `declared without a version`() {
             declare("implementation", MODULE)
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:null")
         }
 
@@ -109,7 +109,7 @@ internal class ProjectDependenciesSpec {
         @ValueSource(strings = ["implementation", "api"])
         fun `declared where it is available`(declaredIn: String) {
             declare(declaredIn, "$MODULE:1.0.0")
-            project.addDependencyIfMissing(library, "api", availableIn = "implementation")
+            project.addDependencyIfMissing(artifact, "api", availableIn = "implementation")
             dependenciesOf("implementation", "api") shouldContainExactly listOf("$MODULE:1.0.0")
         }
 
@@ -117,21 +117,21 @@ internal class ProjectDependenciesSpec {
         fun `declared in the target, if the target is not a part of 'availableIn'`() {
             // With a version, a repeated declaration would be the same, and Gradle would ignore it.
             declare("implementation", MODULE)
-            project.addDependencyIfMissing(library, "implementation", availableIn = "api")
+            project.addDependencyIfMissing(artifact, "implementation", availableIn = "api")
             dependenciesOf("implementation", "api") shouldContainExactly listOf("$MODULE:null")
         }
 
         @Test
         fun `which is a project of the same build`() {
-            project.dependencies.add("implementation", createLibraryProject())
-            project.addDependencyIfMissing(library, "implementation")
+            project.dependencies.add("implementation", createSiblingProject())
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:unspecified")
         }
 
         @Test
         fun `declared with the extension of the artifact`() {
             declare("implementation", "$MODULE:1.0.0@jar")
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
 
@@ -140,7 +140,7 @@ internal class ProjectDependenciesSpec {
             val dependency = project.dependencies.create("$MODULE:1.0.0") as ModuleDependency
             dependency.capabilities { it.requireCapability(MODULE) }
             project.dependencies.add("implementation", dependency)
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
 
@@ -149,7 +149,7 @@ internal class ProjectDependenciesSpec {
             val dependency = project.dependencies.create("$MODULE:1.0.0") as ModuleDependency
             dependency.capabilities { it.requireCapabilities(MODULE, "$MODULE-extras") }
             project.dependencies.add("implementation", dependency)
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
 
@@ -159,13 +159,13 @@ internal class ProjectDependenciesSpec {
             val dependency = project.dependencies.create("$MODULE:1.0.0") as ModuleDependency
             listOf(jarClassifier, "sources").forEach { classifier ->
                 dependency.artifact {
-                    it.name = library.name
+                    it.name = artifact.name
                     it.type = "jar"
                     it.classifier = classifier
                 }
             }
             project.dependencies.add("implementation", dependency)
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
     }
@@ -179,7 +179,7 @@ internal class ProjectDependenciesSpec {
         )
         fun `in another configuration`(declaredIn: String) {
             declare(declaredIn, "$MODULE:1.0.0")
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
 
@@ -197,7 +197,7 @@ internal class ProjectDependenciesSpec {
             project.sourceSets.create("additional")
             declare("additionalImplementation", "$MODULE:1.0.0")
             declare(declaredIn, "$MODULE:2.0.0")
-            project.addDependencyIfMissing(library, target)
+            project.addDependencyIfMissing(artifact, target)
             dependenciesOf(target) shouldContainExactly listOf("$MODULE:2.0.0")
         }
 
@@ -207,7 +207,7 @@ internal class ProjectDependenciesSpec {
             project.sourceSets.create("beta")
             declare("zetaImplementation", "$MODULE:1.0.0")
             declare("betaImplementation", "$MODULE:2.0.0")
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:2.0.0")
         }
 
@@ -215,7 +215,7 @@ internal class ProjectDependenciesSpec {
         fun `after a declaration without a version`() {
             declare("compileOnly", MODULE)
             declare("testImplementation", "$MODULE:1.0.0")
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
     }
@@ -260,7 +260,7 @@ internal class ProjectDependenciesSpec {
             val declared = project.dependencies.create(MODULE) as ExternalDependency
             declared.version(version)
             project.dependencies.add("compileOnly", declared)
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             return project.configurations.getByName("implementation")
                 .dependencies
                 .filterIsInstance<ExternalDependency>()
@@ -270,7 +270,7 @@ internal class ProjectDependenciesSpec {
     }
 
     @Nested inner class
-    `not take for the library` {
+    `not take for a declaration of the module` {
 
         @ParameterizedTest
         @ValueSource(strings = ["implementation", "compileOnly"])
@@ -304,7 +304,7 @@ internal class ProjectDependenciesSpec {
             "compileOnly, com.example:lib-extras",
             "implementation, org.example:lib"
         )
-        fun `another capability of its module`(declaredIn: String, capability: String) {
+        fun `another capability`(declaredIn: String, capability: String) {
             val dependency = project.dependencies.create("$MODULE:1.0.0") as ModuleDependency
             dependency.capabilities { it.requireCapability(capability) }
             project.dependencies.add(declaredIn, dependency)
@@ -318,7 +318,7 @@ internal class ProjectDependenciesSpec {
         }
 
         private fun shouldAddWithOwnVersion() {
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContain "$MODULE:$OWN"
         }
     }
@@ -329,24 +329,24 @@ internal class ProjectDependenciesSpec {
         @Test
         fun `a declaration without a version`() {
             declare("testImplementation", MODULE)
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:$OWN")
         }
 
         @Test
         fun `a project of the same build`() {
-            val libraryProject = createLibraryProject()
-            libraryProject.version = "1.0.0"
-            project.dependencies.add("compileOnly", libraryProject)
-            project.addDependencyIfMissing(library, "implementation")
+            val siblingProject = createSiblingProject()
+            siblingProject.version = "1.0.0"
+            project.dependencies.add("compileOnly", siblingProject)
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:$OWN")
         }
 
         @Test
         fun `a project of the same build, if another configuration declares a published one`() {
-            project.dependencies.add("compileOnly", createLibraryProject())
+            project.dependencies.add("compileOnly", createSiblingProject())
             declare("testImplementation", "$MODULE:1.0.0")
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:1.0.0")
         }
 
@@ -355,7 +355,7 @@ internal class ProjectDependenciesSpec {
         fun `a build tool`(tool: String) {
             project.configurations.maybeCreate(tool)
             declare(tool, "$MODULE:1.0.0")
-            project.addDependencyIfMissing(library, "implementation")
+            project.addDependencyIfMissing(artifact, "implementation")
             dependenciesOf("implementation") shouldContainExactly listOf("$MODULE:$OWN")
         }
     }
@@ -368,17 +368,17 @@ internal class ProjectDependenciesSpec {
         @Test
         fun `target configuration`() {
             val error = shouldThrow<IllegalStateException> {
-                plain.addDependencyIfMissing(library, "implementation")
+                plain.addDependencyIfMissing(artifact, "implementation")
             }
             error.message shouldContain "`implementation`"
             error.message shouldContain "`${plain.path}`"
         }
 
         @Test
-        fun `configuration in which the library may be available`() {
+        fun `configuration in which the dependency may be available`() {
             plain.configurations.create("custom")
             val error = shouldThrow<IllegalStateException> {
-                plain.addDependencyIfMissing(library, "custom", availableIn = "api")
+                plain.addDependencyIfMissing(artifact, "custom", availableIn = "api")
             }
             error.message shouldContain "`api`"
             plain.configurations.getByName("custom").dependencies.shouldBeEmpty()
@@ -387,7 +387,7 @@ internal class ProjectDependenciesSpec {
         @Test
         fun `configuration to search for a version`() {
             shouldThrow<IllegalStateException> {
-                plain.findDeclaredVersion(library.module, "implementation")
+                plain.findDeclaredVersion(artifact.module, "implementation")
             }
         }
     }
@@ -416,7 +416,7 @@ internal class ProjectDependenciesSpec {
         }
 
         private fun findVersion(configuration: String): String? =
-            project.findDeclaredVersion(library.module, configuration)
+            project.findDeclaredVersion(artifact.module, configuration)
     }
 
     private fun declare(configuration: String, notation: String) {
@@ -424,14 +424,14 @@ internal class ProjectDependenciesSpec {
     }
 
     /**
-     * Creates a subproject with the group and the name of the [library].
+     * Creates a subproject with the group and the name of the [artifact].
      */
-    private fun createLibraryProject(): Project =
+    private fun createSiblingProject(): Project =
         ProjectBuilder.builder()
             .withParent(project)
-            .withName(library.name)
+            .withName(artifact.name)
             .build()
-            .also { it.group = library.group }
+            .also { it.group = artifact.group }
 
     /**
      * Obtains the Maven coordinates of the dependencies declared directly in
@@ -446,8 +446,8 @@ internal class ProjectDependenciesSpec {
 private const val MODULE = "com.example:lib"
 
 /**
- * The version of the [library] used if the project does not declare one.
+ * The version of the [artifact], used if the project does not declare one.
  */
 private const val OWN = "3.0.0"
 
-private val library = MavenArtifact.withCoordinates("$MODULE:$OWN")
+private val artifact = MavenArtifact.withCoordinates("$MODULE:$OWN")

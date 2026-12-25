@@ -20,10 +20,10 @@ import org.gradle.api.artifacts.ModuleDependency
 import org.gradle.api.attributes.Category
 
 /**
- * Obtains the dependencies on the library that is the given [module], declared in
- * this configuration and those it extends.
+ * Obtains the dependencies on the given [module], declared in this configuration
+ * and those it extends.
  *
- * Dependencies with the same group and name that do not bring the library itself are skipped.
+ * Dependencies with the same group and name that do not bring the JAR of the module are skipped.
  *
  * The name is compared first because reading the group of a dependency on a project
  * of the same build accesses that project.
@@ -44,9 +44,9 @@ private fun ModuleDependency.isPlatform(): Boolean {
 
 /**
  * Tells if this dependency is only on artifacts with classifiers or on other capabilities of
- * the module, such as its test fixtures, rather than on the library itself.
+ * the module, such as its test fixtures, rather than on the JAR of the module.
  *
- * A dependency that does not list artifacts or capabilities is on the library.
+ * A dependency that does not list artifacts or capabilities is on the JAR.
  */
 private fun ModuleDependency.isVariant(): Boolean {
     val onlyClassifiers = artifacts.isNotEmpty() &&

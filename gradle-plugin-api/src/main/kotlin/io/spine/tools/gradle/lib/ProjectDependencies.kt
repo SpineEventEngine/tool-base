@@ -65,17 +65,17 @@ public fun Project.addDependencies(options: DependencyOptions, action: Project.(
 }
 
 /**
- * Adds the [artifact] to the [configuration], respecting the version of the library
+ * Adds a dependency on the [artifact] to the [configuration], respecting the version
  * that this project declares.
  *
  * The function does the following:
  *
- *  1. If the library is declared in the [configuration], in the one named [availableIn],
+ *  1. If the dependency is declared in the [configuration], in the one named [availableIn],
  *     or in a configuration that one of them extends, does nothing.
  *     The declaration may have no version, for example, if a BOM provides it.
  *
- *  2. Otherwise, if the library is declared with a version for the compile or runtime classpath
- *     of a source set, adds the library with the same version constraint, including the strict,
+ *  2. Otherwise, if the dependency is declared with a version for the compile or runtime
+ *     classpath of a source set, adds it with the same version constraint, including the strict,
  *     preferred, and rejected versions. Other details of the declaration, such as exclusions,
  *     are not copied. If the versions differ, the source set of the [configuration] takes
  *     precedence, and then the others go in the order of their names. In each source set,
@@ -83,7 +83,7 @@ public fun Project.addDependencies(options: DependencyOptions, action: Project.(
  *     A declaration without a version is skipped, because the BOM that provides the version
  *     may be unavailable in the [configuration].
  *
- *  3. Otherwise, adds the library with the version of the [artifact].
+ *  3. Otherwise, adds the dependency with the version of the [artifact].
  *
  * Call this function when the project is evaluated, for example, in the action passed to
  * [addDependencies]. Otherwise, it may miss the declarations in the build script.
@@ -95,18 +95,18 @@ public fun Project.addDependencies(options: DependencyOptions, action: Project.(
  * is called, for example, by the root project. The version of such a project is not used
  * in step 2 because it does not tell which published version to use.
  *
- * The following are not declarations of the library:
+ * The following do not count as declarations:
  *  - A platform, a dependency constraint, or a transitive dependency.
  *  - A dependency only on artifacts with classifiers, or only on other capabilities of
  *    the module, such as its test fixtures.
  *  - A dependency in a configuration that serves the build tools, such as `ksp`,
  *    unless this function is given that configuration.
  *
- * @param artifact The library to add. Its classifier and extension are not used.
- * @param configuration The name of the configuration to which the library is added.
- * @param availableIn The name of the configuration that tells if the library is already
+ * @param artifact The artifact to depend on. Its classifier and extension are not used.
+ * @param configuration The name of the configuration to which the dependency is added.
+ * @param availableIn The name of the configuration that tells if the dependency is already
  *   available to the code. It differs from the [configuration] if the latter is extended.
- *   For example, a library to be added to `api` is also available to the code
+ *   For example, a dependency to be added to `api` is also available to the code
  *   when it is declared in `implementation`.
  * @throws IllegalStateException if the project does not have one of the configurations.
  */
@@ -138,7 +138,7 @@ public fun Project.addDependencyIfMissing(
  * the source sets in the same order as [addDependencyIfMissing] does. The same dependencies
  * count as declarations.
  *
- * Use this function if the version of one library depends on the version of another:
+ * Use this function if the version of one module depends on the version of another:
  *
  * ```kotlin
  * val version = findDeclaredVersion(MyLibrary.runtime.module, "implementation")

@@ -25,7 +25,7 @@ import org.gradle.api.Project
 import org.gradle.api.tasks.Nested
 
 /**
- * A plugin that adds the [StubLibrary] to a project.
+ * A plugin that adds dependencies on the artifacts of [StubLibrary] to a project.
  */
 class StubLibraryPlugin : LibraryPlugin<StubLibraryExtension>(
     DslSpec(StubLibraryExtension.NAME, StubLibraryExtension::class)
@@ -40,7 +40,7 @@ class StubLibraryPlugin : LibraryPlugin<StubLibraryExtension>(
 }
 
 /**
- * The artifacts added by [StubLibraryPlugin].
+ * The artifacts of the library to which [StubLibraryPlugin] belongs.
  *
  * They do not exist, so the tests must not resolve them.
  */
